@@ -1,0 +1,202 @@
+"use client";
+
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2, LoaderCircle, Send, ChevronDown, AlertCircle } from "lucide-react";
+import { sendContact, type ContactState } from "@/app/actions/contact";
+import { services, type ServiceId } from "@/lib/data/services";
+import { SELECT_SERVICE_EVENT } from "@/lib/events";
+import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+
+const initial: ContactState = { status: "idle", message: "" };
+
+export function ContactForm() {
+  const [state, action, pending] = useActionState(sendContact, initial);
+  const [service, setService] = useState("");
+  const [budget, setBudget] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Preselect a service when a "Enquire about…" button is used elsewhere on the page
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<ServiceId>).detail;
+      const match = services.find((s) => s.id === id);
+      if (match) setService(match.title);
+    };
+    window.addEventListener(SELECT_SERVICE_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
+  }, []);
+
+  useEffect(() => {
+    if (state.status === "fallback" && state.mailto) window.location.href = state.mailto;
+    if (state.status === "success") {
+      formRef.current?.reset();
+      setService("");
+      setBudget("");
+    }
+  }, [state]);
+
+  const err = state.errors ?? {};
+
+  // Submitting through a transition (instead of the form action prop) keeps what
+  // the visitor typed when validation fails.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startTransition(() => action(data));
+  };
+
+  return (
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="form-status">
+      <Field label="Name" htmlFor="name" error={err.name}>
+        <input id="name" name="name" autoComplete="name" required className="field" placeholder="Your full name" aria-invalid={!!err.name}
+            aria-describedby={err.name ? "name-error" : undefined} />
+      </Field>
+      <Field label="Email" htmlFor="email" error={err.email}>
+        <input id="email" name="email" type="email" autoComplete="email" required className="field" placeholder="you@company.com" aria-invalid={!!err.email}
+            aria-describedby={err.email ? "email-error" : undefined} />
+      </Field>
+      <Field label="Company name" optional htmlFor="company">
+        <input id="company" name="company" autoComplete="organization" className="field" placeholder="Your business" />
+      </Field>
+      <Field label="Service required" htmlFor="service" error={err.service}>
+        <SelectWrap>
+          <select
+            id="service"
+            name="service"
+            required
+            value={service}
+            onChange={(e) => setService(e.target.value)}
+            className={cn("field pr-10", !service && "text-dim")}
+            aria-invalid={!!err.service}
+            aria-describedby={err.service ? "service-error" : undefined}
+          >
+            <option value="" disabled>
+              Choose a service
+            </option>
+            {services.map((s) => (
+              <option key={s.id} value={s.title}>
+                {s.title}
+              </option>
+            ))}
+            <option value="Multiple services / not sure">Multiple services / not sure</option>
+          </select>
+        </SelectWrap>
+      </Field>
+      <Field label="Budget range" optional htmlFor="budget" className="sm:col-span-2">
+        <SelectWrap>
+          <select
+            id="budget"
+            name="budget"
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            className={cn("field pr-10", !budget && "text-dim")}
+          >
+            <option value="">Select a range</option>
+            {siteConfig.budgets.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </SelectWrap>
+      </Field>
+      <Field label="Project details" htmlFor="details" error={err.details} className="sm:col-span-2">
+        <textarea
+          id="details"
+          name="details"
+          required
+          rows={5}
+          className="field resize-y"
+          placeholder="What are you looking to build or improve? Include any deadlines."
+          aria-invalid={!!err.details}
+            aria-describedby={err.details ? "details-error" : undefined}
+        />
+      </Field>
+
+      {/* Honeypot */}
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-violet px-7 py-3.5 text-[0.95rem] font-medium text-white shadow-[0_10px_30px_-10px_rgb(124_92_255/0.8)] transition-colors hover:bg-[#8a6dff] disabled:opacity-70"
+        >
+          {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
+          {pending ? "Sending…" : "Send message"}
+        </button>
+      </div>
+
+      <div id="form-status" aria-live="polite" className="sm:col-span-2">
+        <AnimatePresence mode="wait">
+          {state.status !== "idle" && state.message && (
+            <motion.p
+              key={state.status + state.message}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className={cn(
+                "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm",
+                state.status === "error"
+                  ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                  : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+              )}
+            >
+              {state.status === "error" ? (
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+              ) : (
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
+              )}
+              {state.message}
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </div>
+    </form>
+  );
+}
+
+function Field({
+  label,
+  htmlFor,
+  optional,
+  error,
+  className,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  optional?: boolean;
+  error?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 text-sm font-medium text-fg/90">
+        {label}
+        {optional && <span className="text-xs font-normal text-dim">Optional</span>}
+      </label>
+      {children}
+      {error && (
+        <p className="mt-1.5 text-sm text-rose-300" id={`${htmlFor}-error`}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function SelectWrap({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-dim" />
+    </div>
+  );
+}
