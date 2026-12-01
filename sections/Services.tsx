@@ -131,7 +131,7 @@ export function Services() {
 function ServiceDetail({ service }: { service: Service }) {
   return (
     <div>
-      <ServiceVisual id={service.id} accent={service.accent} />
+      <ServiceVisual service={service} />
       <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-muted">{service.summary}</p>
       <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {service.items.map((item) => (

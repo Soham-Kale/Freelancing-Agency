@@ -12,9 +12,8 @@ export type Project = {
   category: ProjectCategory;
   description: string;
   scope: string[];
-  /** Visual style for the generated mockup thumbnail */
-  thumb: "site" | "brand" | "campaign" | "reel" | "shop" | "identity";
-  hue: string;
+  /** 3D preview image (public/images/work). Swap for real screenshots when the project is live. */
+  image: string;
   /** Optional live URL. Leave empty until there is a real project link. */
   url?: string;
   placeholder: boolean;
@@ -30,8 +29,7 @@ export const projects: Project[] = [
     category: "Websites",
     description: "A menu-first website for a neighbourhood café, with online ordering and table booking.",
     scope: ["UX structure", "Website design", "Next.js build"],
-    thumb: "site",
-    hue: "#8B7CFF",
+    image: "/images/work/cafe-website.webp",
     placeholder: true,
   },
   {
@@ -41,8 +39,7 @@ export const projects: Project[] = [
     category: "Branding",
     description: "Logo, colour system and social templates for a boutique training studio.",
     scope: ["Logo design", "Brand guidelines", "Social templates"],
-    thumb: "identity",
-    hue: "#C084FC",
+    image: "/images/work/fitness-identity.webp",
     placeholder: true,
   },
   {
@@ -52,8 +49,7 @@ export const projects: Project[] = [
     category: "Marketing",
     description: "A lead-generation campaign plan across Instagram and Meta ads for a new residential project.",
     scope: ["Campaign strategy", "Ad creatives", "Landing page"],
-    thumb: "campaign",
-    hue: "#7AA2FF",
+    image: "/images/work/property-campaign.webp",
     placeholder: true,
   },
   {
@@ -63,8 +59,7 @@ export const projects: Project[] = [
     category: "Video",
     description: "A monthly set of short-form reels introducing new collections and styling ideas.",
     scope: ["Reel editing", "Motion titles", "Content calendar"],
-    thumb: "reel",
-    hue: "#F472B6",
+    image: "/images/work/fashion-reels.webp",
     placeholder: true,
   },
   {
@@ -74,8 +69,7 @@ export const projects: Project[] = [
     category: "Websites",
     description: "An e-commerce storefront with collection pages, product zoom and WhatsApp enquiries.",
     scope: ["E-commerce design", "Development", "On-page SEO"],
-    thumb: "shop",
-    hue: "#A5B4FC",
+    image: "/images/work/jewellery-store.webp",
     placeholder: true,
   },
   {
@@ -85,8 +79,7 @@ export const projects: Project[] = [
     category: "Branding",
     description: "A calmer, more modern identity for a family dental clinic, applied across signage and print.",
     scope: ["Brand identity", "Print materials", "Signage"],
-    thumb: "brand",
-    hue: "#5EC8F2",
+    image: "/images/work/dental-clinic.webp",
     placeholder: true,
   },
 ];

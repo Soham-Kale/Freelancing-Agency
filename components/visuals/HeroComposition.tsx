@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -8,7 +9,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /**
  * "Your brand, everywhere": one brand carried across a website, an app,
  * a video edit, a design system and a campaign — the whole agency in one frame.
- * Built entirely in code, so it stays crisp and needs no image files.
+ * Built in code, with a rendered 3D FA monogram floating in front.
  */
 export function HeroComposition() {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,6 +45,10 @@ export function HeroComposition() {
 
       <Layer y={slow} delay={0.85} className="bottom-[4%] left-[5%] w-[70%]">
         <TimelineCard />
+      </Layer>
+
+      <Layer y={fast} delay={1} className="bottom-[-7%] right-[-6%] w-[34%]">
+        <MonogramBadge />
       </Layer>
     </div>
   );
@@ -276,5 +281,13 @@ function Waveform() {
         return <rect key={i} x={i * 2} y={5 - h / 2} width="1" height={h} fill="#5EC8F2" opacity=".8" />;
       })}
     </svg>
+  );
+}
+
+function MonogramBadge() {
+  return (
+    <div className="relative aspect-square animate-float drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)]">
+      <Image src="/images/hero/fa-3d.webp" alt="" fill priority sizes="(min-width: 1024px) 220px, 34vw" className="object-contain" />
+    </div>
   );
 }

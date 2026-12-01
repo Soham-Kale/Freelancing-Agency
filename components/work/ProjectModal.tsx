@@ -52,7 +52,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <X className="size-[18px]" />
         </button>
 
-        <ProjectThumb project={project} />
+        <ProjectThumb project={project} sizes="(min-width: 768px) 768px, 100vw" />
 
         <div className="p-7 sm:p-9">
           <div className="flex flex-wrap items-center gap-2 text-sm">

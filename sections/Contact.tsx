@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Mail, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -16,6 +17,9 @@ export function Contact() {
           <div className="grid lg:grid-cols-[0.9fr_1.2fr]">
             <div className="relative min-w-0 border-b border-line p-6 sm:p-12 lg:border-b-0 lg:border-r">
               <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
+              <div aria-hidden className="pointer-events-none absolute right-[-6%] top-[0%] hidden aspect-[4/3] w-[40%] xl:block">
+                <Image src="/images/contact/send.webp" alt="" fill sizes="240px" className="animate-float object-contain" />
+              </div>
               <div className="relative">
                 <SectionHeading
                   id="contact-title"

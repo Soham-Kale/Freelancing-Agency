@@ -1,0 +1,14 @@
+{
+  "name": "freelancing-agency-render-images",
+  "private": true,
+  "type": "module",
+  "description": "Renders the site's 3D illustrations (three.js in headless Chrome) into public/images as WebP.",
+  "scripts": {
+    "render": "node run.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.57.0",
+    "sharp": "0.34.5",
+    "three": "0.170.0"
+  }
+}

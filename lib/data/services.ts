@@ -19,6 +19,8 @@ export type Service = {
   icon: LucideIcon;
   /** Each service gets its own accent within the violet family */
   accent: string;
+  /** 3D illustration shown in the service detail panel (public/images/services) */
+  image: string;
 };
 
 export const services: Service[] = [
@@ -30,6 +32,7 @@ export const services: Service[] = [
     items: ["Reels & short-form content", "Promotional videos", "Brand videos", "Social media content", "Motion graphics"],
     icon: Clapperboard,
     accent: "#F472B6",
+    image: "/images/services/video-editing.webp",
   },
   {
     id: "design",
@@ -39,6 +42,7 @@ export const services: Service[] = [
     items: ["Brand identity", "Logo design", "Social media creatives", "Marketing materials", "Creative advertisements"],
     icon: PenTool,
     accent: "#C084FC",
+    image: "/images/services/graphic-design.webp",
   },
   {
     id: "marketing",
@@ -48,6 +52,7 @@ export const services: Service[] = [
     items: ["Social media marketing", "Campaign strategy", "Paid advertising", "Audience growth", "Content strategy"],
     icon: Megaphone,
     accent: "#8B7CFF",
+    image: "/images/services/digital-marketing.webp",
   },
   {
     id: "web",
@@ -57,6 +62,7 @@ export const services: Service[] = [
     items: ["Business websites", "Landing pages", "E-commerce websites", "Responsive web design", "Next.js development"],
     icon: CodeXml,
     accent: "#7AA2FF",
+    image: "/images/services/web-development.webp",
   },
   {
     id: "seo",
@@ -66,6 +72,7 @@ export const services: Service[] = [
     items: ["On-page SEO", "Technical SEO", "Keyword research", "Website performance", "Search visibility"],
     icon: SearchCheck,
     accent: "#5EC8F2",
+    image: "/images/services/seo.webp",
   },
   {
     id: "app",
@@ -75,5 +82,6 @@ export const services: Service[] = [
     items: ["Android & iOS applications", "React Native development", "UI/UX design", "Custom app solutions"],
     icon: Smartphone,
     accent: "#A5B4FC",
+    image: "/images/services/app-development.webp",
   },
 ];

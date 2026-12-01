@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Lightbulb, Gem, Clock, MessagesSquare, Wallet, Headset } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -46,6 +47,17 @@ export function WhyUs() {
             title={["More Than a Service Provider.", "Your Growth Partner."]}
             intro="Six disciplines, one team, and one point of contact. You get the joined-up thinking of an agency without chasing five different freelancers."
           />
+          <Reveal delay={0.15}>
+            <div className="relative mt-10 aspect-[6/5] w-full max-w-md overflow-hidden rounded-3xl border border-line bg-night">
+              <Image
+                src="/images/why/growth.webp"
+                alt="3D illustration of rising bars with an upward arrow, representing steady business growth"
+                fill
+                sizes="(min-width: 1024px) 420px, (min-width: 640px) 448px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
 
         <Reveal>
