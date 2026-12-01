@@ -9,6 +9,10 @@ export const siteConfig = {
   domain: "freelancingagency.in",
   email: "freelancingagency2026@gmail.com",
   tagline: "Creative Minds. Smart Strategy. Powerful Execution.",
+  /** Brand line and pillars from the brand banner */
+  slogan: "Your Vision, Our Expertise",
+  pillars: ["Idea", "Design", "Develop", "Grow"],
+  headline: "Your One-Stop Digital Growth Partner",
   description:
     "Freelancing Agency provides video editing, graphic design, digital marketing, website development, SEO optimization, and app development services to help businesses grow.",
   seoTitle: "Freelancing Agency | Creative, Digital Marketing & Technology Solutions",

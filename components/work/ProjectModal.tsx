@@ -87,7 +87,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             <Link
               href="#contact"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-full bg-violet px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#8a6dff]"
+              className="inline-flex items-center justify-center rounded-full bg-cta px-6 py-3 text-sm font-medium text-white transition-[filter] hover:brightness-110"
             >
               Start a similar project
             </Link>

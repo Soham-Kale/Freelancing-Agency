@@ -7,19 +7,24 @@ import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 export { THREE };
 
 /* ---------- palette ---------- */
+/* Colours from the brand banner: near-black purple, vivid violet, neon service accents */
 export const C = {
-  ink: "#060816",
-  bg: "#0a0d26",
-  violet: "#7c5cff",
-  lav: "#a594ff",
-  lavender: "#cfc6ff",
-  sky: "#7aa2ff",
-  pink: "#f472b6",
-  purple: "#c084fc",
-  cyan: "#5ec8f2",
-  periwinkle: "#a5b4fc",
-  fg: "#f3f2fb",
-  panel: "#111633",
+  ink: "#08050f",
+  bg: "#0b0616",
+  violet: "#8b3dff",
+  lav: "#a970ff",
+  lavender: "#d9c7ff",
+  magenta: "#c13cff",
+  sky: "#4f8dff",
+  pink: "#ec4899",
+  purple: "#a855f7",
+  cyan: "#38bdf8",
+  orange: "#ff9f1c",
+  green: "#22c55e",
+  teal: "#2dd4bf",
+  periwinkle: "#b9a4ff",
+  fg: "#f8f6ff",
+  panel: "#170e30",
 };
 
 /* ---------- stage ---------- */
@@ -55,16 +60,21 @@ export function stage({ w, h, transparent = false, accent = C.violet, glow2 = C.
   key.shadow.normalBias = 0.02;
   scene.add(key);
 
-  const hemi = new THREE.HemisphereLight(0xd9d2ff, 0x0b0f24, 0.7);
+  const hemi = new THREE.HemisphereLight(0xdccbff, 0x0d0618, 0.7);
   scene.add(hemi);
 
   const rim = new THREE.PointLight(new THREE.Color(accent), 90, 0, 2);
   rim.position.set(-6, 5, -4);
   scene.add(rim);
 
-  const fill = new THREE.PointLight(new THREE.Color(C.sky), 45, 0, 2);
+  const fill = new THREE.PointLight(new THREE.Color(C.sky), 40, 0, 2);
   fill.position.set(6, 2.5, 5);
   scene.add(fill);
+
+  // magenta wash from behind, like the banner's purple-lit room
+  const wash = new THREE.PointLight(new THREE.Color(C.magenta), 70, 0, 2);
+  wash.position.set(5, 4.5, -5);
+  scene.add(wash);
 
   return { renderer, scene, camera, key, rim, fill, hemi };
 }
@@ -73,20 +83,45 @@ function backdrop(w, h, accent, glow2) {
   return canvasTex(w, h, (x) => {
     x.fillStyle = C.bg;
     x.fillRect(0, 0, w, h);
-    radial(x, w * 0.82, h * 0.08, w * 0.75, accent, 0.42);
-    radial(x, w * 0.1, h * 1.0, w * 0.6, glow2, 0.24);
-    radial(x, w * 0.5, h * 0.62, w * 0.45, "#1b2160", 0.55);
-    // fine dot grid
-    x.fillStyle = "rgba(255,255,255,0.045)";
-    const g = Math.round(w / 64);
-    for (let yy = g / 2; yy < h; yy += g) for (let xx = g / 2; xx < w; xx += g) x.fillRect(xx, yy, 1.6, 1.6);
-    // vignette
+    radial(x, w * 0.88, h * 0.02, w * 0.9, "#9333ea", 0.46); // purple wall glow
+    radial(x, w * 0.8, h * 0.12, w * 0.5, accent, 0.22);
+    radial(x, w * 0.06, h * 1.0, w * 0.6, glow2, 0.22);
+    radial(x, w * 0.5, h * 0.6, w * 0.5, "#1c0a3a", 0.55);
+    // flowing ribbons, as on the banner
+    ribbon(x, w, h, 0.8, 1, "#8b3dff", 0.22);
+    ribbon(x, w, h, 0.9, -0.8, "#c13cff", 0.15);
+    // soft bokeh
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 14; i++) {
+      const r = (0.012 + rnd() * 0.035) * w;
+      radial(x, rnd() * w, rnd() * h * 0.7, r, i % 3 ? "#a970ff" : accent, 0.07 + rnd() * 0.08);
+    }
+    // vignette into the page colour
     const v = x.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.8);
-    v.addColorStop(0, "rgba(6,8,22,0)");
-    v.addColorStop(1, "rgba(6,8,22,0.75)");
+    v.addColorStop(0, "rgba(8,5,15,0)");
+    v.addColorStop(1, "rgba(8,5,15,0.8)");
     x.fillStyle = v;
     x.fillRect(0, 0, w, h);
   });
+}
+
+function ribbon(x, w, h, y0, dir, color, a) {
+  x.beginPath();
+  x.moveTo(0, h * y0);
+  x.bezierCurveTo(w * 0.3, h * (y0 - 0.16 * dir), w * 0.6, h * (y0 + 0.18 * dir), w, h * (y0 - 0.08 * dir));
+  x.lineTo(w, h);
+  x.lineTo(0, h);
+  x.closePath();
+  const g = x.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, hexA(color, a));
+  g.addColorStop(0.5, hexA(color, a * 0.3));
+  g.addColorStop(1, hexA(color, a));
+  x.fillStyle = g;
+  x.fill();
+  x.strokeStyle = hexA("#c9a2ff", a * 1.4);
+  x.lineWidth = Math.max(1.5, w / 900);
+  x.stroke();
 }
 
 export function radial(x, cx, cy, r, color, a) {

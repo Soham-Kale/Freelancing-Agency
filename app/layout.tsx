@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
 import "@fontsource-variable/geist";
+import "@fontsource/satisfy";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { siteConfig } from "@/lib/site-config";
@@ -41,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060816",
+  themeColor: "#08050f",
   colorScheme: "dark",
 };
 

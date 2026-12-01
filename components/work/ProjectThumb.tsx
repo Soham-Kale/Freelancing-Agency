@@ -10,7 +10,7 @@ export function ProjectThumb({
   sizes?: string;
 }) {
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0d1130]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-night">
       <Image
         src={project.image}
         alt={`Preview of the ${project.name}${project.placeholder ? " sample project" : ""}`}

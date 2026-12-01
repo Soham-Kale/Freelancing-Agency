@@ -12,7 +12,7 @@ const PREVIEW = path.join(here, "preview");
 const SS = 1.5; // supersampling factor
 
 const jobs = [
-  { scene: "hero", out: "hero/fa-3d", w: 1100, h: 1100, transparent: true },
+  { scene: "desk", out: "hero/desk", w: 1400, h: 1400, jpg: { file: "hero/desk-og.jpg", w: 1000 } },
   { scene: "video", out: "services/video-editing", w: 1600, h: 1000 },
   { scene: "design", out: "services/graphic-design", w: 1600, h: 1000 },
   { scene: "marketing", out: "services/digital-marketing", w: 1600, h: 1000 },
@@ -69,6 +69,8 @@ for (const j of todo) {
   const resized = sharp(buf).resize(j.w, j.h, { kernel: "lanczos3" });
   await resized.clone().webp({ quality: 84, alphaQuality: 90, effort: 6, smartSubsample: true }).toFile(outFile);
   await resized.clone().resize(Math.round(j.w / 2)).png().toFile(path.join(PREVIEW, `${j.scene}.png`));
+  // optional JPEG copy (the social share image can't embed WebP)
+  if (j.jpg) await sharp(buf).resize(j.jpg.w).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(SITE, j.jpg.file));
   const kb = (fs.statSync(outFile).size / 1024).toFixed(0);
   console.log(`ok ${j.scene} -> ${j.out}.webp (${kb} KB, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
   await page.close();

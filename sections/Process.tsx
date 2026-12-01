@@ -22,7 +22,7 @@ export function Process() {
       <div className="container-x">
         <SectionHeading
           id="process-title"
-          title={["A Clear Process,", "From First Call to Growth."]}
+          title={["A Clear Process,", <span key="h">From First Call to <span className="text-gradient">Growth.</span></span>]}
           intro="Five steps that keep every project focused, on schedule and easy to follow."
         />
 
@@ -49,7 +49,7 @@ export function Process() {
                   className={cn(
                     "relative z-10 grid size-11 shrink-0 place-items-center rounded-full border text-sm font-medium tabular-nums transition-all duration-500",
                     on
-                      ? "border-violet bg-violet text-white shadow-[0_0_30px_-4px_rgb(124_92_255/0.9)]"
+                      ? "border-violet bg-violet text-white shadow-[0_0_30px_-4px_rgb(139_61_255/0.9)]"
                       : "border-line-strong bg-ink text-dim",
                   )}
                 >

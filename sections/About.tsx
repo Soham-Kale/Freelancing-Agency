@@ -12,7 +12,7 @@ export function About() {
         </Reveal>
 
         <div className="order-1 lg:order-2">
-          <SectionHeading id="about-title" title={["We\u2019re Here to Make", "Your Brand Stand Out."]} />
+          <SectionHeading id="about-title" title={["We\u2019re Here to Make", <span key="h">Your Brand <span className="text-gradient">Stand Out.</span></span>]} />
           <Reveal delay={0.1}>
             <div className="mt-7 max-w-xl space-y-5 text-[1.05rem] leading-relaxed text-muted">
               <p>

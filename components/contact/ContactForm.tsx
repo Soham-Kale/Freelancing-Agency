@@ -125,7 +125,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-violet px-7 py-3.5 text-[0.95rem] font-medium text-white shadow-[0_10px_30px_-10px_rgb(124_92_255/0.8)] transition-colors hover:bg-[#8a6dff] disabled:opacity-70"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-3.5 text-[0.95rem] font-medium text-white shadow-[0_10px_30px_-10px_rgb(139_61_255/0.8)] transition-colors hover:bg-[#8a6dff] disabled:opacity-70"
         >
           {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
           {pending ? "Sending…" : "Send message"}

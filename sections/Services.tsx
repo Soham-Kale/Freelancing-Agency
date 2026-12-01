@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceVisual } from "@/components/visuals/ServiceVisual";
 import { services, type Service } from "@/lib/data/services";
-import { selectService } from "@/lib/events";
+import { SHOW_SERVICE_EVENT, selectService } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
 export function Services() {
@@ -15,12 +15,22 @@ export function Services() {
   const [mobileOpen, setMobileOpen] = useState<Service["id"] | null>(services[0].id);
   const active = services.find((s) => s.id === activeId) ?? services[0];
 
+  useEffect(() => {
+    const onShow = (e: Event) => {
+      const id = (e as CustomEvent<Service["id"]>).detail;
+      setActiveId(id);
+      setMobileOpen(id);
+    };
+    window.addEventListener(SHOW_SERVICE_EVENT, onShow);
+    return () => window.removeEventListener(SHOW_SERVICE_EVENT, onShow);
+  }, []);
+
   return (
     <section id="services" aria-labelledby="services-title" className="section-y relative">
       <div className="container-x">
         <SectionHeading
           id="services-title"
-          title={["Everything Your Business", "Needs to Grow Online."]}
+          title={["Everything Your Business", <span key="h">Needs to <span className="text-gradient">Grow Online.</span></span>]}
           intro="From creative ideas to digital execution, we bring all the skills your business needs under one roof."
         />
 

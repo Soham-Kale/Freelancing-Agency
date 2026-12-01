@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { motion, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +16,7 @@ export function TextReveal({
   delay = 0,
   animateOnMount = false,
 }: {
-  lines: string[];
+  lines: ReactNode[];
   id?: string;
   as?: keyof typeof tags;
   className?: string;
@@ -38,7 +39,7 @@ export function TextReveal({
   return (
     <Tag id={id} className={className} initial="hidden" {...trigger}>
       {lines.map((text, i) => (
-        <span key={text} className="block overflow-hidden pb-[0.08em]">
+        <span key={i} className="block overflow-hidden pb-[0.08em]">
           <motion.span className={cn("block", lineClassName)} variants={line} custom={i}>
             {text}
           </motion.span>

@@ -4,7 +4,7 @@ import type { Service } from "@/lib/data/services";
 /** The 3D illustration for a service, framed with a faint accent glow. */
 export function ServiceVisual({ service }: { service: Service }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-[#0a0d26]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-line bg-night">
       <Image
         src={service.image}
         alt={`3D illustration representing ${service.title}`}

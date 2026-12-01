@@ -12,15 +12,15 @@ const place = (o, p, r = [0, 0, 0], s = 1) => {
 };
 
 /* ---------- shared props ---------- */
-function laptop({ screenTex, body = mat.metal("#c8cbe6", { roughness: 0.32 }), open = 1.82, w = 3.4, d = 2.2 }) {
+export function laptop({ screenTex, body = mat.metal("#c8cbe6", { roughness: 0.32 }), open = 1.82, w = 3.4, d = 2.2, kbBase = "#b9bcd8", kbKey = "#2a2e52", kbPad = "#a9acc9" }) {
   const g = new THREE.Group();
   const kb = canvasTex(1024, 660, (x, cw, ch) => {
-    x.fillStyle = "#b9bcd8";
+    x.fillStyle = kbBase;
     x.fillRect(0, 0, cw, ch);
     const kw = 58, gap = 9;
     for (let r = 0; r < 5; r++)
-      for (let c = 0; c < 14; c++) rr(x, 70 + c * (kw + gap), 50 + r * (kw + gap), kw, kw, 9, "#2a2e52");
-    rr(x, 300, 420, 420, 210, 18, "#a9acc9");
+      for (let c = 0; c < 14; c++) rr(x, 70 + c * (kw + gap), 50 + r * (kw + gap), kw, kw, 9, kbKey);
+    rr(x, 300, 420, 420, 210, 18, kbPad);
   });
   const base = rbox(w, 0.12, d, 0.05, body);
   g.add(base);
@@ -72,12 +72,92 @@ function blob(x, cx, cy, r, color, a = 1) {
   radial(x, cx, cy, r, color, a);
 }
 
+export function rocket(accent) {
+  const g = new THREE.Group();
+  const white = mat.gloss("#f8f6ff", { roughness: 0.22 });
+  const body = lathe([[0, -0.72], [0.24, -0.7], [0.32, -0.35], [0.34, 0.05], [0.29, 0.42], [0.17, 0.72], [0.0, 0.9]], white);
+  const band = torus(0.3, 0.035, mat.gloss(accent));
+  band.rotation.x = Math.PI / 2;
+  band.position.y = 0.42;
+  const port = torus(0.12, 0.03, mat.metal("#d9c7ff"));
+  port.position.set(0, 0.12, 0.33);
+  const glass = sphere(0.1, mat.gloss("#1b0f3a", { roughness: 0.05, iridescence: 0.8 }));
+  glass.scale.set(1, 1, 0.45);
+  glass.position.set(0, 0.12, 0.33);
+  g.add(body, band, port, glass);
+  const fin = new THREE.Shape();
+  fin.moveTo(0, 0);
+  fin.lineTo(0.3, -0.24);
+  fin.lineTo(0.3, -0.56);
+  fin.lineTo(0, -0.36);
+  for (let i = 0; i < 3; i++) {
+    const f = extrude(fin, 0.05, mat.gloss(accent, { roughness: 0.2 }), 0.015);
+    f.position.set(0.36, -0.5, 0);
+    const holder = new THREE.Group();
+    holder.add(f);
+    holder.rotation.y = (i / 3) * Math.PI * 2 + 0.5;
+    g.add(holder);
+  }
+  const nozzle = cyl(0.17, 0.23, 0.18, mat.dark());
+  nozzle.position.y = -0.8;
+  const flameOuter = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.75, 40), new THREE.MeshStandardMaterial({ color: "#ff7a1c", emissive: "#ff7a1c", emissiveIntensity: 2.2, transparent: true, opacity: 0.85 }));
+  flameOuter.rotation.x = Math.PI;
+  flameOuter.position.y = -1.27;
+  const flameInner = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.45, 40), new THREE.MeshStandardMaterial({ color: "#fff1b8", emissive: "#ffe08a", emissiveIntensity: 2.5 }));
+  flameInner.rotation.x = Math.PI;
+  flameInner.position.y = -1.12;
+  g.add(nozzle, flameOuter, flameInner);
+  return shadowed(g);
+}
+
+export function dslr() {
+  const g = new THREE.Group();
+  const black = mat.matte("#17141d", { roughness: 0.55, sheen: 0.2 });
+  const gloss = mat.gloss("#1d1a24", { roughness: 0.3 });
+  const body = rbox(1.55, 0.95, 0.62, 0.12, black);
+  body.position.y = 0.48;
+  const grip = rbox(0.46, 0.92, 0.82, 0.16, black);
+  grip.position.set(-0.6, 0.47, 0.1);
+  const hump = rbox(0.6, 0.34, 0.56, 0.08, gloss);
+  hump.position.set(0.05, 1.05, -0.02);
+  const dial = cyl(0.15, 0.15, 0.09, mat.metal("#3a3644"));
+  dial.position.set(0.52, 1.0, -0.05);
+  const shutter = cyl(0.07, 0.07, 0.05, mat.metal("#6a6478"));
+  shutter.position.set(-0.6, 0.96, 0.25);
+  g.add(body, grip, hump, dial, shutter);
+  // lens along +z
+  const lens = new THREE.Group();
+  const ridges = canvasTex(512, 64, (x, cw, ch) => {
+    x.fillStyle = "#121016";
+    x.fillRect(0, 0, cw, ch);
+    x.fillStyle = "#26222e";
+    for (let i = 0; i < cw; i += 10) x.fillRect(i, 0, 5, ch);
+  });
+  ridges.wrapS = THREE.RepeatWrapping;
+  const mount = cyl(0.44, 0.44, 0.14, mat.metal("#2c2834"));
+  mount.position.y = 0.07;
+  const barrel = cyl(0.46, 0.46, 0.5, new THREE.MeshPhysicalMaterial({ map: ridges, roughness: 0.6 }));
+  barrel.position.y = 0.39;
+  const ring = cyl(0.475, 0.475, 0.03, new THREE.MeshStandardMaterial({ color: "#8b3dff", emissive: "#8b3dff", emissiveIntensity: 0.9 }));
+  ring.position.y = 0.66;
+  const front = cyl(0.5, 0.48, 0.16, gloss);
+  front.position.y = 0.75;
+  const glass = sphere(0.36, new THREE.MeshPhysicalMaterial({ color: "#0d0b18", roughness: 0.02, metalness: 0.3, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.8, envMapIntensity: 2.5 }));
+  glass.scale.set(1, 0.32, 1);
+  glass.position.y = 0.8;
+  lens.add(mount, barrel, ring, front, glass);
+  lens.rotation.x = Math.PI / 2;
+  lens.position.set(0.12, 0.45, 0.3);
+  g.add(lens);
+  return shadowed(g);
+}
+
 /* ================= SERVICES ================= */
 export const services = {
   /* ---- Video editing ---- */
   async video() {
-    const A = C.pink;
-    const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
+    const A = C.purple;
+    const s = stage({ w: W, h: H, accent: A, glow2: C.magenta, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.28, glowSize: 10 });
 
@@ -206,14 +286,14 @@ export const services = {
 
   /* ---- Graphic design ---- */
   async design() {
-    const A = C.purple;
-    const s = stage({ w: W, h: H, accent: A, glow2: C.pink, fov: 28 });
+    const A = C.orange;
+    const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.3 });
 
     // fan of colour swatches
     const fan = new THREE.Group();
-    const colors = ["#f3f2fb", "#7aa2ff", "#7c5cff", "#c084fc", "#f472b6"];
+    const colors = ["#f8f6ff", "#ff9f1c", "#8b3dff", "#a855f7", "#ec4899"];
     colors.forEach((c, i) => {
       const t = canvasTex(256, 512, (x, cw, ch) => {
         x.fillStyle = "#f7f6fd";
@@ -257,7 +337,7 @@ export const services = {
     scene.add(shadowed(nibG));
 
     // bezier path with handles
-    const { mesh: path } = tube([[-2.6, 0.25, 1.7], [-1.4, 1.4, 1.6], [0.2, 0.3, 1.9], [1.2, 0.9, 2.1], [2.5, 0.35, 1.6]], 0.045, mat.gloss(C.pink, { emissive: new THREE.Color("#7a1f4f"), emissiveIntensity: 0.4 }));
+    const { mesh: path } = tube([[-2.6, 0.25, 1.7], [-1.4, 1.4, 1.6], [0.2, 0.3, 1.9], [1.2, 0.9, 2.1], [2.5, 0.35, 1.6]], 0.045, mat.gloss(A, { emissive: new THREE.Color("#8a4a00"), emissiveIntensity: 0.45 }));
     scene.add(path);
     [[-2.6, 0.25, 1.7], [0.2, 0.3, 1.9], [2.5, 0.35, 1.6]].forEach((p) => {
       const n = rbox(0.18, 0.18, 0.18, 0.03, mat.gloss("#ffffff"));
@@ -272,7 +352,7 @@ export const services = {
     place(tor, [-2.9, 0.49, 0.3], [0, 0.6, 0]);
     const cone = shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.7, 64), mat.gloss("#f3f2fb")));
     place(cone, [0.5, 0.35, 1.0]);
-    const cube = rbox(0.5, 0.5, 0.5, 0.1, mat.gloss(C.pink));
+    const cube = rbox(0.5, 0.5, 0.5, 0.1, mat.gloss(A));
     place(cube, [2.9, 2.5, -0.5], [0.5, 0.7, 0.3]);
     scene.add(sph, tor, cone, cube);
 
@@ -282,15 +362,15 @@ export const services = {
 
   /* ---- Digital marketing ---- */
   async marketing() {
-    const A = "#8b7cff";
-    const s = stage({ w: W, h: H, accent: A, glow2: C.pink, fov: 28 });
+    const A = C.green;
+    const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.3 });
 
     // megaphone
     const meg = new THREE.Group();
-    const horn = lathe([[0.0, 0], [0.26, 0], [0.3, 0.1], [0.52, 0.9], [0.86, 1.6], [0.92, 1.66], [0.88, 1.68], [0.8, 1.62]], mat.gloss(C.violet, { side: THREE.DoubleSide, roughness: 0.22 }));
-    const inner = lathe([[0.79, 1.61], [0.46, 0.95], [0.25, 0.2], [0.0, 0.18]], mat.gloss("#2a1c78", { side: THREE.DoubleSide }));
+    const horn = lathe([[0.0, 0], [0.26, 0], [0.3, 0.1], [0.52, 0.9], [0.86, 1.6], [0.92, 1.66], [0.88, 1.68], [0.8, 1.62]], mat.gloss(A, { side: THREE.DoubleSide, roughness: 0.22 }));
+    const inner = lathe([[0.79, 1.61], [0.46, 0.95], [0.25, 0.2], [0.0, 0.18]], mat.gloss("#0e4a2a", { side: THREE.DoubleSide }));
     const capR = cyl(0.3, 0.3, 0.3, mat.gloss("#f3f2fb"));
     capR.position.y = -0.12;
     const rimT = torus(0.9, 0.06, mat.gloss("#f3f2fb"));
@@ -312,7 +392,7 @@ export const services = {
 
     // growth bars
     const hs = [0.55, 0.9, 1.3, 1.8, 2.45];
-    const cols = ["#3f3699", "#5a46d6", "#7c5cff", "#9c86ff", "#c084fc"];
+    const cols = ["#4c1d95", "#6d28d9", "#8b3dff", "#a855f7", "#c084fc"];
     hs.forEach((h, i) => {
       const b = rbox(0.42, h, 0.42, 0.08, mat.gloss(cols[i], { roughness: 0.25 }));
       place(b, [0.75 + i * 0.58, h / 2, -0.55 + i * 0.05]);
@@ -351,7 +431,7 @@ export const services = {
 
   /* ---- Web development ---- */
   async web() {
-    const A = C.sky;
+    const A = C.cyan;
     const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.28 });
@@ -365,8 +445,8 @@ export const services = {
       rr(x, 70, 600, 240, 72, 36, A);
       rr(x, 330, 600, 200, 72, 36, "rgba(255,255,255,0.1)");
       const g = x.createLinearGradient(800, 220, 1530, 720);
-      g.addColorStop(0, "#7aa2ff");
-      g.addColorStop(1, "#3b2d9e");
+      g.addColorStop(0, "#38bdf8");
+      g.addColorStop(1, "#5b21b6");
       rr(x, 800, 220, 730, 500, 28, g);
       blob(x, 1250, 400, 170, "#cfe0ff", 0.8);
       [0, 1, 2].forEach((i) => {
@@ -419,7 +499,7 @@ export const services = {
 
   /* ---- SEO ---- */
   async seo() {
-    const A = C.cyan;
+    const A = C.pink;
     const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.26 });
@@ -444,7 +524,7 @@ export const services = {
 
     const result = (hl) =>
       canvasTex(1400, 360, (x, cw, ch) => {
-        rr(x, 0, 0, cw, ch, 40, hl ? "#0f2440" : "#121638");
+        rr(x, 0, 0, cw, ch, 40, hl ? "#2a0c26" : "#150d2c");
         if (hl) {
           x.lineWidth = 10;
           x.strokeStyle = A;
@@ -461,7 +541,7 @@ export const services = {
         rr(x, 60, 296, 860, 28, 14, "rgba(255,255,255,0.12)");
       });
     [0, 1, 2].forEach((i) => {
-      const p = panel({ w: 3.6, h: 0.92, d: 0.1, r: 0.12, body: i === 0 ? mat.gloss("#123056") : mat.dark(), face: result(i === 0), inset: 0.03 });
+      const p = panel({ w: 3.6, h: 0.92, d: 0.1, r: 0.12, body: i === 0 ? mat.gloss("#3a0f34") : mat.dark(), face: result(i === 0), inset: 0.03 });
       place(p, [-0.45 + i * 0.12, 2.15 - i * 1.0, -0.9 + i * 0.25], [-0.12, 0.12, 0]);
       if (i) p.traverse((m) => m.isMesh && m.material.emissiveIntensity && (m.material.emissiveIntensity = 0.7));
       scene.add(p);
@@ -470,7 +550,7 @@ export const services = {
     // magnifying glass
     const mg = new THREE.Group();
     const ring = torus(0.78, 0.13, mat.metal("#dfe6ff", { roughness: 0.2 }));
-    const lens = cyl(0.76, 0.76, 0.08, mat.glass("#bfeaff", { thickness: 0.25 }));
+    const lens = cyl(0.76, 0.76, 0.08, mat.glass("#ffe3f3", { thickness: 0.25 }));
     lens.rotation.x = Math.PI / 2;
     const handle = cyl(0.13, 0.15, 1.5, mat.gloss(C.violet, { roughness: 0.25 }));
     handle.position.set(0, -1.6, 0);
@@ -483,13 +563,9 @@ export const services = {
     scene.add(shadowed(mg));
 
     // rank-up arrow
-    const up = new THREE.Group();
-    const shaft = rbox(0.24, 0.8, 0.24, 0.06, mat.gloss(A));
-    const head = arrowHead(0.3, 0.45, mat.gloss(A));
-    head.position.y = 0.62;
-    up.add(shaft, head);
-    place(up, [-2.75, 0.55, 1.1], [0, 0.5, 0]);
-    scene.add(shadowed(up));
+    const up = rocket(A);
+    place(up, [-2.6, 1.45, 0.9], [0.1, 0.4, -0.55], 1.05);
+    scene.add(up);
     const st = extrude(starShape(5, 0.32, 0.14), 0.1, mat.gloss("#ffd36e", { roughness: 0.25 }), 0.03);
     place(st, [2.95, 3.25, -0.6], [0.1, -0.3, 0.2]);
     scene.add(st);
@@ -500,7 +576,7 @@ export const services = {
 
   /* ---- App development ---- */
   async app() {
-    const A = C.periwinkle;
+    const A = C.teal;
     const s = stage({ w: W, h: H, accent: A, glow2: C.violet, fov: 28 });
     const { scene, camera } = s;
     ground(scene, { glow: C.violet, glowOpacity: 0.3 });
@@ -512,7 +588,7 @@ export const services = {
       txt(x, "Hello 👋", 50, 190, 50, "#fff", 700);
       rr(x, 50, 230, 320, 22, 11, "rgba(255,255,255,0.25)");
       const g = x.createLinearGradient(50, 290, 550, 680);
-      g.addColorStop(0, "#a5b4fc");
+      g.addColorStop(0, "#2dd4bf");
       g.addColorStop(1, "#7c5cff");
       rr(x, 50, 290, 500, 380, 36, g);
       blob(x, 420, 400, 150, "#ffffff", 0.45);
@@ -536,13 +612,13 @@ export const services = {
       x.beginPath();
       x.arc(300, 400, 130, 0, 7);
       x.stroke();
-      x.strokeStyle = "#a5b4fc";
+      x.strokeStyle = "#2dd4bf";
       x.lineCap = "round";
       x.beginPath();
       x.arc(300, 400, 130, -Math.PI / 2, Math.PI * 0.9);
       x.stroke();
       txt(x, "72%", 300, 420, 64, "#fff", 700, "center");
-      ["#7c5cff", "#f472b6", "#5ec8f2", "#a5b4fc"].forEach((c, i) => {
+      ["#8b3dff", "#ec4899", "#38bdf8", "#2dd4bf"].forEach((c, i) => {
         rr(x, 50, 620 + i * 140, 500, 110, 26, "rgba(255,255,255,0.06)");
         rr(x, 75, 645 + i * 140, 60, 60, 16, c);
         rr(x, 160, 655 + i * 140, 220, 18, 9, "rgba(255,255,255,0.4)");
@@ -591,7 +667,7 @@ export const services = {
 
   /* ================= WHY: growth ================= */
   async growth() {
-    const s = stage({ w: W, h: H, accent: C.violet, glow2: C.sky, fov: 30 });
+    const s = stage({ w: W, h: H, accent: C.violet, glow2: C.magenta, fov: 30 });
     const { scene, camera } = s;
     ground(scene, { glow: C.violet, glowOpacity: 0.35, glowSize: 11 });
 
@@ -645,7 +721,7 @@ export const services = {
 
   /* ================= ABOUT: studio desk ================= */
   async studio() {
-    const s = stage({ w: W, h: H, accent: C.violet, glow2: C.sky, fov: 30 });
+    const s = stage({ w: W, h: H, accent: C.violet, glow2: C.magenta, fov: 30 });
     const { scene, camera, key } = s;
     ground(scene, { glow: C.violet, glowOpacity: 0.3, glowSize: 14 });
     key.position.set(5, 10, 5);
@@ -1211,7 +1287,7 @@ export const work = {
 
   async dental() {
     const A = C.cyan;
-    const s = stage({ w: W, h: H, accent: A, glow2: C.sky, fov: 30 });
+    const s = stage({ w: W, h: H, accent: A, glow2: C.magenta, fov: 30 });
     const { scene, camera } = s;
     ground(scene, { glow: A, glowOpacity: 0.26 });
 

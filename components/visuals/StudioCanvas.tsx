@@ -6,16 +6,16 @@ import { MousePointer2 } from "lucide-react";
 
 /** Role cursors placed over the parts of the desk each discipline works on. */
 const cursors = [
-  { label: "Design", color: "#C084FC", x: "36%", y: "16%", dx: 10, dy: 6 },
-  { label: "Development", color: "#7AA2FF", x: "66%", y: "34%", dx: -8, dy: 10 },
-  { label: "Video", color: "#F472B6", x: "50%", y: "58%", dx: 12, dy: -6 },
-  { label: "Marketing", color: "#5EC8F2", x: "16%", y: "70%", dx: -10, dy: -8 },
+  { label: "Design", color: "#FF9F1C", x: "36%", y: "16%", dx: 10, dy: 6 },
+  { label: "Development", color: "#38BDF8", x: "66%", y: "34%", dx: -8, dy: 10 },
+  { label: "Video", color: "#A855F7", x: "50%", y: "58%", dx: 12, dy: -6 },
+  { label: "Marketing", color: "#22C55E", x: "16%", y: "70%", dx: -10, dy: -8 },
 ];
 
 /** 3D studio desk with role cursors: one team working on one project together. */
 export function StudioCanvas() {
   return (
-    <div className="relative aspect-[5/4] w-full overflow-hidden rounded-3xl border border-line bg-[#0b0f26] [container-type:inline-size]">
+    <div className="relative aspect-[5/4] w-full overflow-hidden rounded-3xl border border-line bg-night [container-type:inline-size]">
       <Image
         src="/images/about/studio.webp"
         alt="3D illustration of a creative studio desk with a design monitor, a laptop showing code, a drawing tablet and a plant"
@@ -37,7 +37,7 @@ export function StudioCanvas() {
         >
           <MousePointer2 className="size-[4.2cqw] -rotate-6 drop-shadow" style={{ color: c.color, fill: c.color }} />
           <span
-            className="ml-[2.8cqw] mt-[0.4cqw] inline-block rounded-full px-[1.8cqw] py-[0.7cqw] text-[2cqw] font-medium text-[#0b0f26] shadow-lg"
+            className="ml-[2.8cqw] mt-[0.4cqw] inline-block rounded-full px-[1.8cqw] py-[0.7cqw] text-[2cqw] font-medium text-ink shadow-lg"
             style={{ background: c.color }}
           >
             {c.label}

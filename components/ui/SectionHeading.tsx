@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,7 @@ export function SectionHeading({
   className,
 }: {
   id?: string;
-  title: string[];
+  title: ReactNode[];
   intro?: string;
   align?: "left" | "center";
   className?: string;
@@ -20,7 +21,7 @@ export function SectionHeading({
       <TextReveal
         id={id}
         lines={title}
-        className="font-display text-[2.15rem] font-semibold leading-[1.04] text-fg sm:text-5xl lg:text-[3.6rem]"
+        className="font-display text-[1.95rem] font-semibold leading-[1.1] text-fg sm:text-[2.6rem] lg:text-[3rem]"
       />
       {intro ? (
         <Reveal delay={0.15}>

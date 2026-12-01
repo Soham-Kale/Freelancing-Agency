@@ -1,21 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #060816;
-  --color-night: #0b0f24;
-  --color-panel: #111633;
+  --color-ink: #08050f;
+  --color-night: #0f0a21;
+  --color-panel: #170e30;
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-violet: #7c5cff;
-  --color-violet-soft: #a594ff;
-  --color-lavender: #cfc6ff;
-  --color-sky: #7aa2ff;
-  --color-fg: #f3f2fb;
-  --color-muted: #9b9db9;
-  --color-dim: #6c6f8f;
+  --color-violet: #8b3dff;
+  --color-violet-soft: #a970ff;
+  --color-lavender: #d9c7ff;
+  --color-magenta: #c13cff;
+  --color-sky: #4f8dff;
+  --color-fg: #f8f6ff;
+  --color-muted: #bdb4d6;
+  --color-dim: #827a9c;
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Neon service colours from the brand banner */
+  --color-neon-purple: #a855f7;
+  --color-neon-orange: #ff9f1c;
+  --color-neon-green: #22c55e;
+  --color-neon-cyan: #38bdf8;
+  --color-neon-pink: #ec4899;
+  --color-neon-teal: #2dd4bf;
+
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Satisfy", "Brush Script MT", cursive;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -43,7 +53,7 @@
     background: var(--color-ink);
     overflow-x: clip;
   }
-  ::selection { background: rgb(124 92 255 / 0.45); color: #fff; }
+  ::selection { background: rgb(139 61 255 / 0.5); color: #fff; }
   :focus-visible {
     outline: 2px solid var(--color-violet-soft);
     outline-offset: 3px;
@@ -51,8 +61,7 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 92;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -90,9 +99,34 @@
   }
   .field::placeholder { color: var(--color-dim); }
   .field:hover { border-color: rgb(255 255 255 / 0.22); }
-  .field:focus { outline: none; border-color: var(--color-violet-soft); background: rgb(124 92 255 / 0.06); }
+  .field:focus { outline: none; border-color: var(--color-violet-soft); background: rgb(139 61 255 / 0.07); }
   select.field { appearance: none; background-image: none; }
   select.field option { background: var(--color-night); color: var(--color-fg); }
+}
+
+/* Brand gradients (violet -> purple), as on the banner headline and CTA */
+.text-gradient {
+  background-image: linear-gradient(92deg, #8b3dff 0%, #a855f7 55%, #c07bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-cta {
+  background-image: linear-gradient(90deg, #7b2ff7 0%, #9440ff 55%, #b05cff 100%);
+}
+
+/* Hero workspace image: fades into the page like the banner photo */
+.hero-mask {
+  -webkit-mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 68% at 50% 50%, #000 52%, transparent 100%);
+}
+@media (min-width: 1280px) {
+  .hero-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
 }
 
 /* Faint grid used behind the hero and contact */

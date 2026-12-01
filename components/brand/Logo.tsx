@@ -16,11 +16,11 @@ export function LogoMark({ className, tone = "dark", title }: MarkProps) {
     >
       <defs>
         <linearGradient id={`leg-${id}`} x1="24" y1="7" x2="40" y2="41" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#B9ABFF" />
-          <stop offset="1" stopColor="#7C5CFF" />
+          <stop stopColor="#C9A2FF" />
+          <stop offset="1" stopColor="#8B3DFF" />
         </linearGradient>
       </defs>
-      <path d="M8 7h19v6H14v9h15.5v6H14v13H8z" fill={tone === "dark" ? "#FFFFFF" : "#0B0F24"} />
+      <path d="M8 7h19v6H14v9h15.5v6H14v13H8z" fill={tone === "dark" ? "#FFFFFF" : "#0F0A21"} />
       <path d="M24 7h6l10 34h-6z" fill={`url(#leg-${id})`} />
     </svg>
   );
@@ -36,7 +36,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
           tone === "dark" ? "text-fg" : "text-night",
         )}
       >
-        Freelancing Agency
+        Freelancing <span className={cn("font-normal", tone === "dark" ? "text-muted" : "text-dim")}>Agency</span>
       </span>
     </span>
   );

@@ -44,7 +44,7 @@ export function WhyUs() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             id="why-title"
-            title={["More Than a Service Provider.", "Your Growth Partner."]}
+            title={["More Than a Service Provider.", <span key="h" className="text-gradient">Your Growth Partner.</span>]}
             intro="Six disciplines, one team, and one point of contact. You get the joined-up thinking of an agency without chasing five different freelancers."
           />
           <Reveal delay={0.15}>

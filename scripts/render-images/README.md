@@ -21,7 +21,7 @@ to its executable. Half-size PNG previews go to `scripts/render-images/preview/`
 
 | Scene | Output |
 |---|---|
-| `hero` | `hero/fa-3d.webp` (transparent) |
+| `desk` | `hero/desk.webp` (+ `hero/desk-og.jpg` for the share image) |
 | `video`, `design`, `marketing`, `web`, `seo`, `app` | `services/*.webp` |
 | `growth` | `why/growth.webp` |
 | `studio` | `about/studio.webp` |

@@ -22,7 +22,7 @@ export function Work() {
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             id="work-title"
-            title={["Ideas Turned Into Impact."]}
+            title={[<span key="h">Ideas Turned Into <span className="text-gradient">Impact.</span></span>]}
             intro="A look at the kind of projects we build. Sample concepts are marked, and real case studies are added as client work goes live."
           />
 

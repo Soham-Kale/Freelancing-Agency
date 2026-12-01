@@ -23,7 +23,7 @@ export function Contact() {
               <div className="relative">
                 <SectionHeading
                   id="contact-title"
-                  title={["Have an Idea?", "Let\u2019s Make It Happen."]}
+                  title={["Have an Idea?", <span key="h" className="text-gradient">Let&rsquo;s Make It Happen.</span>]}
                   intro="Whether you're launching a new business, building a brand, or looking to grow online, let's talk about your next project."
                 />
 
