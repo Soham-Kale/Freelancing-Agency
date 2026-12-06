@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
+import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
-import "@fontsource/poppins/800.css";
-import "@fontsource-variable/geist";
-import "@fontsource/satisfy";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { AstryxProvider } from "@/components/providers/AstryxProvider";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -45,8 +44,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08050f",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 const jsonLd = {
@@ -65,11 +64,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-violet focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <AstryxProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </AstryxProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

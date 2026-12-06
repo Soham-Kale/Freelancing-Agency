@@ -19,7 +19,7 @@ export type Service = {
   summary: string;
   items: string[];
   icon: LucideIcon;
-  /** Neon accent per service, taken from the brand banner */
+  /** Accent per service (600-level tones that read on white) */
   accent: string;
   /** 3D illustration shown in the service detail panel (public/images/services) */
   image: string;
@@ -34,7 +34,7 @@ export const services: Service[] = [
     summary: "Short-form and brand videos cut for attention, pacing and platform.",
     items: ["Reels & short-form content", "Promotional videos", "Brand videos", "Social media content", "Motion graphics"],
     icon: Clapperboard,
-    accent: "#A855F7",
+    accent: "#4F46E5",
     image: "/images/services/video-editing.webp",
   },
   {
@@ -45,7 +45,7 @@ export const services: Service[] = [
     summary: "Identities and creatives that make your brand recognisable everywhere it appears.",
     items: ["Brand identity", "Logo design", "Social media creatives", "Marketing materials", "Creative advertisements"],
     icon: PenTool,
-    accent: "#FF9F1C",
+    accent: "#D97706",
     image: "/images/services/graphic-design.webp",
   },
   {
@@ -56,7 +56,7 @@ export const services: Service[] = [
     summary: "Campaigns planned around your audience, budget and the numbers that matter.",
     items: ["Social media marketing", "Campaign strategy", "Paid advertising", "Audience growth", "Content strategy"],
     icon: Megaphone,
-    accent: "#22C55E",
+    accent: "#16A34A",
     image: "/images/services/digital-marketing.webp",
   },
   {
@@ -67,7 +67,7 @@ export const services: Service[] = [
     summary: "Fast, responsive websites that explain what you do and turn visits into enquiries.",
     items: ["Business websites", "Landing pages", "E-commerce websites", "Responsive web design", "Next.js development"],
     icon: CodeXml,
-    accent: "#38BDF8",
+    accent: "#0284C7",
     image: "/images/services/web-development.webp",
   },
   {
@@ -78,7 +78,7 @@ export const services: Service[] = [
     summary: "Technical and on-page work that helps the right people find you on search.",
     items: ["On-page SEO", "Technical SEO", "Keyword research", "Website performance", "Search visibility"],
     icon: Rocket,
-    accent: "#EC4899",
+    accent: "#DB2777",
     image: "/images/services/seo.webp",
   },
   {
@@ -89,7 +89,7 @@ export const services: Service[] = [
     summary: "Mobile apps designed and built for both platforms from a single codebase.",
     items: ["Android & iOS applications", "React Native development", "UI/UX design", "Custom app solutions"],
     icon: Smartphone,
-    accent: "#2DD4BF",
+    accent: "#0D9488",
     image: "/images/services/app-development.webp",
   },
 ];

@@ -24,24 +24,24 @@ const place = (o, p, r = [0, 0, 0], sc = 1) => {
   return o;
 };
 
-/* ================= HERO: purple-lit creative workspace (from the brand banner) ================= */
+/* ================= HERO: bright white creative workspace with indigo accents ================= */
 async function desk() {
   const s = stage({ w: W, h: H, accent: C.violet, glow2: C.magenta, fov: 30, exposure: 1.05 });
   const { scene, camera, key, rim } = s;
   key.position.set(-3, 9, 6);
   key.intensity = 1.8;
   rim.position.set(6, 5, -3);
-  rim.intensity = 160;
+  rim.intensity = 50;
   s.fill.intensity = 12;
   s.fill.position.set(-5, 3, 6);
 
-  // dark wooden desk that catches the purple light
+  // light, white-washed desk
   const wood = canvasTex(2048, 1024, (x, cw, ch) => {
-    x.fillStyle = lg(x, 0, 0, cw, 0, [[0, "#20121f"], [0.5, "#2c1826"], [1, "#1c0f1d"]]);
+    x.fillStyle = lg(x, 0, 0, cw, 0, [[0, "#f8fafc"], [0.5, "#ffffff"], [1, "#f1f5f9"]]);
     x.fillRect(0, 0, cw, ch);
     for (let i = 0; i < 140; i++) {
       const y = (i / 140) * ch + Math.sin(i * 1.7) * 6;
-      x.strokeStyle = `rgba(${i % 3 ? "70,40,60" : "15,8,14"},${0.25 + (i % 5) * 0.06})`;
+      x.strokeStyle = `rgba(${i % 3 ? "203,213,225" : "226,232,240"},${0.12 + (i % 5) * 0.03})`;
       x.lineWidth = 1 + (i % 4);
       x.beginPath();
       x.moveTo(0, y);
@@ -50,7 +50,7 @@ async function desk() {
     }
   });
   wood.wrapS = wood.wrapT = THREE.RepeatWrapping;
-  const top = rbox(16, 0.3, 8, 0.06, new THREE.MeshPhysicalMaterial({ map: wood, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18 }));
+  const top = rbox(16, 0.3, 8, 0.06, new THREE.MeshPhysicalMaterial({ map: wood, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.3 }));
   top.position.set(0, -0.15, 0.6);
   top.receiveShadow = true;
   scene.add(top);
@@ -65,7 +65,7 @@ async function desk() {
     x.fillRect(cw - 300, 50, 300, 620);
     lines(x, 24, 90, [180, 140, 200, 120, 170, 150, 190, 110, 160], 14, 46, "rgba(255,255,255,0.14)");
     lines(x, cw - 276, 90, [220, 160, 240, 140, 200, 180], 14, 46, "rgba(255,255,255,0.14)");
-    [0, 1, 2, 3].forEach((i) => rr(x, cw - 276, 400 + i * 56, 250, 12, 6, i === 1 ? "#a855f7" : "rgba(255,255,255,0.1)"));
+    [0, 1, 2, 3].forEach((i) => rr(x, cw - 276, 400 + i * 56, 250, 12, 6, i === 1 ? "#6366f1" : "rgba(255,255,255,0.1)"));
     // preview: sunset over mountains and a lake
     const px = 290, py = 80, pw = cw - 620, ph = 540;
     x.save();
@@ -88,7 +88,7 @@ async function desk() {
     };
     ridge(0.62, 90, "#3b1d5e", 1);
     ridge(0.66, 60, "#24123d", 3);
-    x.fillStyle = lg(x, 0, py + ph * 0.68, 0, py + ph, [[0, "#6d3a8c"], [1, "#1b0d2c"]]);
+    x.fillStyle = lg(x, 0, py + ph * 0.68, 0, py + ph, [[0, "#4f46e5"], [1, "#1b0d2c"]]);
     x.fillRect(px, py + ph * 0.68, pw, ph * 0.32);
     radial(x, px + pw * 0.55, py + ph * 0.78, 110, "#ffb36b", 0.45);
     x.restore();
@@ -97,7 +97,7 @@ async function desk() {
     x.fillRect(0, 690, cw, ch - 690);
     for (let i = 0; i < 26; i++) rr(x, 40 + i * 58, 712, 50, 32, 4, `hsl(${270 + (i % 5) * 12},45%,${30 + (i % 3) * 8}%)`);
     const track = (y, clips) => clips.forEach(([s0, w0, c]) => rr(x, s0, y, w0, 48, 8, c));
-    track(770, [[40, 380, "#7c3aed"], [430, 260, "#a855f7"], [700, 520, "#6d28d9"], [1230, 330, "#8b3dff"]]);
+    track(770, [[40, 380, "#7c3aed"], [430, 260, "#6366f1"], [700, 520, "#6d28d9"], [1230, 330, "#4f46e5"]]);
     track(832, [[40, 300, "#0ea5e9"], [350, 460, "#38bdf8"], [820, 380, "#0284c7"]]);
     track(894, [[40, 620, "#16a34a"], [670, 300, "#22c55e"], [980, 560, "#15803d"]]);
     x.fillStyle = "rgba(255,255,255,0.15)";
@@ -131,7 +131,7 @@ async function desk() {
     // spectrum
     for (let i = 0; i < 34; i++) {
       const h = 40 + Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 190;
-      x.fillStyle = lg(x, 0, 380 - h, 0, 380, [[0, "#ec4899"], [1, "#8b3dff"]]);
+      x.fillStyle = lg(x, 0, 380 - h, 0, 380, [[0, "#ec4899"], [1, "#4f46e5"]]);
       x.fillRect(50 + i * 24, 380 - h, 16, h);
     }
     // line chart
@@ -146,7 +146,7 @@ async function desk() {
     x.stroke();
     [0, 1, 2].forEach((i) => {
       rr(x, 50, 860 + i * 100, cw - 100, 76, 14, "rgba(255,255,255,0.05)");
-      rr(x, 76, 885 + i * 100, 26, 26, 8, ["#a855f7", "#22c55e", "#ec4899"][i]);
+      rr(x, 76, 885 + i * 100, 26, 26, 8, ["#6366f1", "#22c55e", "#ec4899"][i]);
       rr(x, 124, 890 + i * 100, 260 + i * 60, 16, 8, "rgba(255,255,255,0.3)");
     });
   });
@@ -186,7 +186,7 @@ async function desk() {
   const tip = shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.16, 32), mat.metal("#9a94a8")));
   tip.position.y = -0.83;
   tip.rotation.x = Math.PI;
-  const band = cyl(0.048, 0.048, 0.05, new THREE.MeshStandardMaterial({ color: "#8b3dff", emissive: "#8b3dff", emissiveIntensity: 1 }));
+  const band = cyl(0.048, 0.048, 0.05, new THREE.MeshStandardMaterial({ color: "#4f46e5", emissive: "#4f46e5", emissiveIntensity: 1 }));
   band.position.y = 0.45;
   pen.add(shaft, tip, band);
   place(pen, [0.35, 0.11, 2.8], [0, 0, Math.PI / 2]);
@@ -210,16 +210,16 @@ async function desk() {
   }
 
   // glowing growth bars and a rising arrow
-  const barCols = ["#4f8dff", "#5f7bff", "#7a62ff", "#8b3dff", "#a24dff", "#b85cff"];
+  const barCols = ["#c7d2fe", "#a5b4fc", "#818cf8", "#6366f1", "#4f46e5", "#4338ca"];
   const heights = [0.9, 1.35, 1.2, 1.9, 2.5, 3.2];
   heights.forEach((h, i) => {
-    const m = new THREE.MeshStandardMaterial({ color: barCols[i], emissive: barCols[i], emissiveIntensity: 0.32, roughness: 0.45, metalness: 0.1 });
+    const m = new THREE.MeshStandardMaterial({ color: barCols[i], emissive: barCols[i], emissiveIntensity: 0.12, roughness: 0.45, metalness: 0.1 });
     const b = rbox(0.34, h, 0.34, 0.05, m);
     place(b, [-1.75 + i * 0.52, h / 2 + 0.75, -2.7]);
     b.castShadow = false;
     scene.add(b);
   });
-  const arrowMat = new THREE.MeshStandardMaterial({ color: "#c9a2ff", emissive: "#8b3dff", emissiveIntensity: 0.55, roughness: 0.25 });
+  const arrowMat = new THREE.MeshStandardMaterial({ color: "#a5b4fc", emissive: "#4f46e5", emissiveIntensity: 0.55, roughness: 0.25 });
   const { mesh: arc, curve } = tube([[-2.1, 1.9, -2.5], [-1.0, 2.4, -2.5], [0.0, 2.6, -2.5], [0.8, 3.4, -2.5], [1.45, 4.35, -2.5]], 0.06, arrowMat);
   arc.castShadow = false;
   scene.add(arc);
@@ -231,8 +231,8 @@ async function desk() {
   // target with an arrow
   const target = new THREE.Group();
   const ringMats = [
-    new THREE.MeshStandardMaterial({ color: "#7c3aed", emissive: "#6d28d9", emissiveIntensity: 0.35, roughness: 0.3 }),
-    new THREE.MeshStandardMaterial({ color: "#cdb6ff", emissive: "#8b3dff", emissiveIntensity: 0.15, roughness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: "#4f46e5", emissive: "#4338ca", emissiveIntensity: 0.15, roughness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.3 }),
   ];
   [0.95, 0.74, 0.53, 0.32, 0.13].forEach((r, i) => {
     const d = cyl(r, r, 0.08 + i * 0.015, ringMats[i % 2]);
@@ -242,14 +242,14 @@ async function desk() {
     target.add(d);
   });
   const dart = new THREE.Group();
-  const dShaft = cyl(0.03, 0.03, 1.5, mat.gloss("#d9c7ff"));
+  const dShaft = cyl(0.03, 0.03, 1.5, mat.gloss("#e0e7ff"));
   dShaft.position.y = 0.75;
   const fl = new THREE.Shape();
   fl.moveTo(0, 0);
   fl.lineTo(0.22, 0.12);
   fl.lineTo(0.22, 0.42);
   fl.lineTo(0, 0.3);
-  const fletchMat = new THREE.MeshStandardMaterial({ color: "#38bdf8", emissive: "#38bdf8", emissiveIntensity: 0.9, side: THREE.DoubleSide });
+  const fletchMat = new THREE.MeshStandardMaterial({ color: "#f59e0b", emissive: "#f59e0b", emissiveIntensity: 0.3, side: THREE.DoubleSide });
   [0, Math.PI / 2, Math.PI, Math.PI * 1.5].forEach((a) => {
     const f = new THREE.Mesh(new THREE.ShapeGeometry(fl), fletchMat);
     f.position.y = 1.15;
@@ -265,8 +265,8 @@ async function desk() {
   place(target, [3.35, 4.15, -2.4], [0.1, -0.4, 0], 0.95);
   scene.add(target);
 
-  // soft purple practical light behind the screens
-  const glow = new THREE.PointLight("#b13cff", 25, 6, 2);
+  // soft indigo practical light behind the screens
+  const glow = new THREE.PointLight("#6366f1", 8, 6, 2);
   glow.position.set(0.5, 2.5, -2);
   scene.add(glow);
 

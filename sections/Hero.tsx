@@ -21,10 +21,10 @@ const fade = (delay: number) => ({
 
 /** The four promises from the brand banner */
 const promises = [
-  { icon: Handshake, top: "Reliable", bottom: "& Professional", color: "#F8F6FF" },
-  { icon: Zap, top: "On-Time", bottom: "Delivery", color: "#FF9F1C" },
-  { icon: ShieldCheck, top: "Creative", bottom: "& Result-Driven", color: "#F8F6FF" },
-  { icon: Headset, top: "Dedicated", bottom: "Support", color: "#F8F6FF" },
+  { icon: Handshake, top: "Reliable", bottom: "& Professional", color: "#4F46E5" },
+  { icon: Zap, top: "On-Time", bottom: "Delivery", color: "#4F46E5" },
+  { icon: ShieldCheck, top: "Creative", bottom: "& Result-Driven", color: "#4F46E5" },
+  { icon: Headset, top: "Dedicated", bottom: "Support", color: "#4F46E5" },
 ];
 
 export function Hero() {
@@ -34,25 +34,24 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="noise relative overflow-hidden pb-16 pt-28 sm:pt-32 xl:min-h-[100svh] xl:pb-24 xl:pt-36"
+      className="relative overflow-hidden pb-12 pt-28 sm:pt-32 xl:min-h-[100svh] xl:pb-16 xl:pt-36"
     >
       <HeroBackdrop />
 
       <div className="container-x relative z-10">
         <div className="xl:max-w-[680px]">
-          <motion.p
-            {...fade(0.05)}
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.7rem] font-medium uppercase tracking-[0.36em] text-fg/85 sm:text-xs"
-          >
+          {/* How a project moves: a connected sequence, not a set of filters */}
+          <motion.ol {...fade(0.05)} aria-label="How we work" className="flex flex-wrap items-center gap-x-1.5 gap-y-2 sm:gap-x-2.5">
             {siteConfig.pillars.map((p, i) => (
-              <span key={p} className="flex items-center gap-3">
-                {i > 0 && (
-                  <span aria-hidden className="size-1.5 rounded-full bg-violet shadow-[0_0_10px_2px_rgb(139_61_255/0.7)]" />
-                )}
-                {p}
-              </span>
+              <li key={p} className="flex items-center gap-1.5 text-[13px] sm:gap-2.5 sm:text-[14px] font-semibold leading-5 text-secondary">
+                {i > 0 && <span aria-hidden className="h-px w-3 bg-line-strong sm:w-7" />}
+                <span className="flex items-center gap-2">
+                  <span aria-hidden className={cn("size-2 rounded-full", i === 0 ? "bg-primary" : "border-[1.5px] border-primary bg-white")} />
+                  <span className={i === 0 ? "text-primary" : undefined}>{p}</span>
+                </span>
+              </li>
             ))}
-          </motion.p>
+          </motion.ol>
 
           <TextReveal
             as="h1"
@@ -65,18 +64,28 @@ export function Hero() {
                 <span className="text-gradient">Digital Growth</span> Partner
               </span>,
             ]}
-            className="mt-6 font-display text-[2.55rem] font-bold leading-[1.03] text-fg sm:text-[3.3rem] lg:text-[3.9rem] xl:text-[3.6rem]"
+            className="mt-5 font-display text-[36px] font-bold leading-[40px] tracking-[-0.8px] text-on-surface sm:text-[44px] sm:leading-[50px] lg:text-[52px] lg:leading-[58px]"
           />
 
-          <motion.p {...fade(0.35)} className="mt-6 max-w-[36rem] text-[1.05rem] leading-relaxed text-fg/85 sm:text-lg">
+          <motion.p {...fade(0.35)} className="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-text-muted">
             From creative visuals to high-performing websites, we help you{" "}
-            <strong className="font-semibold text-violet-soft">build, grow</strong> and{" "}
-            <strong className="font-semibold text-violet-soft">stand out</strong> in the digital world.
+            <strong className="font-semibold text-primary">build, grow</strong> and{" "}
+            <strong className="font-semibold text-primary">stand out</strong> in the digital world.
           </motion.p>
-          <motion.span {...fade(0.42)} aria-hidden className="mt-6 block h-1 w-16 rounded-full bg-cta" />
+          
+          <motion.div {...fade(0.45)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <ButtonLink href="#contact" className="w-full sm:w-auto">
+              <span className="sm:hidden">Let&rsquo;s Create Together</span>
+              <span className="max-sm:hidden">Let&rsquo;s Create Something Amazing Together</span>
+              <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
+            </ButtonLink>
+            <ButtonLink href="#work" variant="outline" className="w-full sm:w-auto">
+              See our work
+            </ButtonLink>
+          </motion.div>
 
-          {/* Service tiles */}
-          <motion.ul {...fade(0.5)} aria-label="Our services" className="mt-8 grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
+          {/* Service tiles: each opens that service below */}
+          <motion.ul {...fade(0.55)} aria-label="Our services" className="mt-10 grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
             {services.map((s) => {
               const Icon = s.icon;
               return (
@@ -84,23 +93,16 @@ export function Hero() {
                   <Link
                     href="#services"
                     onClick={() => showService(s.id)}
-                    className="group relative flex h-full min-h-[6.4rem] flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] px-1.5 py-3.5 text-center backdrop-blur-md transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
-                    style={{ boxShadow: `inset 0 -18px 30px -22px ${s.accent}` }}
+                    className="card group relative flex h-full min-h-[6.4rem] flex-col items-center justify-center gap-2.5 px-1.5 py-3.5 text-center transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card-hover"
                   >
-                    <Icon
-                      aria-hidden
-                      className="size-7 transition-transform duration-300 group-hover:scale-110 sm:size-8"
-                      style={{ color: s.accent, filter: `drop-shadow(0 0 10px ${s.accent}aa)` }}
-                    />
-                    <span className="text-[0.74rem] font-medium leading-tight text-fg sm:text-[0.76rem]">{s.short}</span>
                     <span
                       aria-hidden
-                      className="absolute inset-x-3 bottom-0 h-[2px] rounded-full"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${s.accent}, transparent)`,
-                        boxShadow: `0 0 12px 1px ${s.accent}`,
-                      }}
-                    />
+                      className="grid size-10 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+                      style={{ color: s.accent, background: `${s.accent}14` }}
+                    >
+                      <Icon className="size-5" />
+                    </span>
+                    <span className="text-[12px] font-semibold leading-4 text-on-surface">{s.short}</span>
                   </Link>
                 </li>
               );
@@ -109,29 +111,24 @@ export function Hero() {
 
           {/* Promises */}
           <motion.ul
-            {...fade(0.62)}
-            className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-x-0"
+            {...fade(0.65)}
+            aria-label="What you can expect"
+            className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-tertiary pt-7 sm:grid-cols-4 sm:gap-x-0"
           >
             {promises.map(({ icon: Icon, top, bottom, color }, i) => (
               <li
                 key={top}
-                className={cn("flex items-center gap-2.5 sm:px-3.5", i === 0 ? "sm:pl-0" : "sm:border-l sm:border-white/15")}
+                className={cn("flex items-center gap-2.5 sm:px-3.5", i === 0 ? "sm:pl-0" : "sm:border-l sm:border-tertiary")}
               >
                 <Icon aria-hidden className="size-7 shrink-0 sm:size-6 xl:size-7" style={{ color }} strokeWidth={1.6} />
-                <span className="text-[0.84rem] leading-tight text-fg/90 sm:text-[0.8rem] xl:text-[0.84rem]">
-                  <span className="block font-semibold">{top}</span>
+                <span className="text-[14px] leading-[18px] text-secondary sm:text-[13px] xl:text-[14px]">
+                  <span className="block font-semibold text-on-surface">{top}</span>
                   {bottom}
                 </span>
               </li>
             ))}
           </motion.ul>
 
-          <motion.div {...fade(0.74)} className="mt-10">
-            <ButtonLink href="#contact" className="w-full px-8 py-4 text-[1rem] sm:w-auto sm:text-[1.05rem]">
-              Let&rsquo;s Create Something Amazing Together
-              <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </ButtonLink>
-          </motion.div>
         </div>
       </div>
 
@@ -153,67 +150,39 @@ export function Hero() {
 
         <motion.div
           {...fade(1)}
-          className="absolute right-[6%] top-[12%] hidden items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] px-4 py-3 shadow-[0_20px_50px_-20px_rgb(139_61_255/0.8)] backdrop-blur-md sm:flex xl:top-[18%]"
+          className="card absolute right-[6%] top-[12%] hidden items-center gap-3 px-4 py-3 shadow-card-hover sm:flex xl:top-[18%]"
         >
-          <span className="font-display text-[0.98rem] font-semibold leading-tight text-fg">
+          <span className="font-display text-[16px] font-semibold leading-5 text-on-surface">
             More Traffic
             <br />
             More Sales
           </span>
-          <TrendingUp aria-hidden className="size-7 text-neon-cyan drop-shadow-[0_0_8px_rgb(56_189_248/0.8)]" />
+          <span className="grid size-10 place-items-center rounded-full bg-primary text-white">
+            <TrendingUp aria-hidden className="size-5" />
+          </span>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 1.1, ease }}
-          className="absolute bottom-[3%] right-[5%] -rotate-6 text-right font-script text-[1.9rem] leading-[1.05] text-white drop-shadow-[0_4px_18px_rgb(0_0_0/0.6)] sm:text-[2.4rem] xl:bottom-[8%] xl:text-[2.8rem]"
+          className="card absolute bottom-[3%] right-[5%] px-5 py-4 text-right font-display text-[20px] font-semibold leading-6 text-on-surface shadow-card-hover sm:text-[24px] sm:leading-7 xl:bottom-[8%]"
         >
           <span className="block">{sloganFirst},</span>
-          <span className="block pl-10">{sloganSecond}</span>
-          <svg aria-hidden viewBox="0 0 220 16" className="ml-auto mt-1 block h-3 w-[70%]">
-            <defs>
-              <linearGradient id="slogan-line" x1="0" x2="1">
-                <stop offset="0" stopColor="#8b3dff" />
-                <stop offset="1" stopColor="#c07bff" />
-              </linearGradient>
-            </defs>
-            <path d="M2 12 C 60 2, 140 2, 218 8" fill="none" stroke="url(#slogan-line)" strokeWidth="3" strokeLinecap="round" />
-          </svg>
+          <span className="block text-primary">{sloganSecond}</span>
         </motion.p>
       </motion.div>
     </section>
   );
 }
 
-/** Purple glows and flowing waves, as on the brand banner */
+/** Soft indigo wash and a faint grid on the white canvas */
 function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute -left-48 top-[18%] h-[520px] w-[560px] rounded-full bg-violet/20 blur-[140px]" />
-      <div className="absolute right-[-12%] top-[-14%] h-[620px] w-[760px] rounded-full bg-magenta/25 blur-[170px]" />
-      <svg className="absolute inset-x-0 bottom-0 h-[46%] w-full" viewBox="0 0 1440 460" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="hero-wave-a" x1="0" x2="1">
-            <stop offset="0" stopColor="#8b3dff" stopOpacity="0.55" />
-            <stop offset="0.55" stopColor="#4c1d95" stopOpacity="0.18" />
-            <stop offset="1" stopColor="#c13cff" stopOpacity="0.45" />
-          </linearGradient>
-          <linearGradient id="hero-wave-b" x1="0" x2="1">
-            <stop offset="0" stopColor="#5b21b6" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#8b3dff" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-        <path d="M0 330 C 260 250 430 420 760 370 S 1230 210 1440 290 L1440 460 L0 460 Z" fill="url(#hero-wave-a)" />
-        <path d="M0 400 C 320 340 540 460 880 410 S 1280 330 1440 370 L1440 460 L0 460 Z" fill="url(#hero-wave-b)" />
-        <path
-          d="M0 300 C 280 220 450 390 780 340 S 1240 180 1440 260"
-          fill="none"
-          stroke="#a970ff"
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
-        />
-      </svg>
+      <div className="bg-grid absolute inset-0" />
+      <div className="absolute -left-40 top-[10%] h-[420px] w-[520px] rounded-full bg-primary/[0.07] blur-[120px]" />
+      <div className="absolute right-[-10%] top-[-10%] h-[520px] w-[640px] rounded-full bg-magenta/[0.12] blur-[140px]" />
     </div>
   );
 }

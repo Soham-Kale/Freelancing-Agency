@@ -79,7 +79,7 @@ export function rocket(accent) {
   const band = torus(0.3, 0.035, mat.gloss(accent));
   band.rotation.x = Math.PI / 2;
   band.position.y = 0.42;
-  const port = torus(0.12, 0.03, mat.metal("#d9c7ff"));
+  const port = torus(0.12, 0.03, mat.metal("#e0e7ff"));
   port.position.set(0, 0.12, 0.33);
   const glass = sphere(0.1, mat.gloss("#1b0f3a", { roughness: 0.05, iridescence: 0.8 }));
   glass.scale.set(1, 1, 0.45);
@@ -138,7 +138,7 @@ export function dslr() {
   mount.position.y = 0.07;
   const barrel = cyl(0.46, 0.46, 0.5, new THREE.MeshPhysicalMaterial({ map: ridges, roughness: 0.6 }));
   barrel.position.y = 0.39;
-  const ring = cyl(0.475, 0.475, 0.03, new THREE.MeshStandardMaterial({ color: "#8b3dff", emissive: "#8b3dff", emissiveIntensity: 0.9 }));
+  const ring = cyl(0.475, 0.475, 0.03, new THREE.MeshStandardMaterial({ color: "#4f46e5", emissive: "#4f46e5", emissiveIntensity: 0.9 }));
   ring.position.y = 0.66;
   const front = cyl(0.5, 0.48, 0.16, gloss);
   front.position.y = 0.75;
@@ -293,7 +293,7 @@ export const services = {
 
     // fan of colour swatches
     const fan = new THREE.Group();
-    const colors = ["#f8f6ff", "#ff9f1c", "#8b3dff", "#a855f7", "#ec4899"];
+    const colors = ["#f8f6ff", "#ff9f1c", "#4f46e5", "#6366f1", "#ec4899"];
     colors.forEach((c, i) => {
       const t = canvasTex(256, 512, (x, cw, ch) => {
         x.fillStyle = "#f7f6fd";
@@ -392,7 +392,7 @@ export const services = {
 
     // growth bars
     const hs = [0.55, 0.9, 1.3, 1.8, 2.45];
-    const cols = ["#4c1d95", "#6d28d9", "#8b3dff", "#a855f7", "#c084fc"];
+    const cols = ["#4c1d95", "#6d28d9", "#4f46e5", "#6366f1", "#818cf8"];
     hs.forEach((h, i) => {
       const b = rbox(0.42, h, 0.42, 0.08, mat.gloss(cols[i], { roughness: 0.25 }));
       place(b, [0.75 + i * 0.58, h / 2, -0.55 + i * 0.05]);
@@ -412,7 +412,7 @@ export const services = {
     place(heart, [-2.55, 2.7, -0.2], [0.1, 0.4, 0.15]);
     const bubbleTex = canvasTex(256, 256, (x) => {
       rr(x, 0, 0, 256, 256, 60, "#f3f2fb");
-      x.fillStyle = "#7c5cff";
+      x.fillStyle = "#6366f1";
       [70, 128, 186].forEach((cx) => {
         x.beginPath();
         x.arc(cx, 128, 20, 0, 7);
@@ -451,7 +451,7 @@ export const services = {
       blob(x, 1250, 400, 170, "#cfe0ff", 0.8);
       [0, 1, 2].forEach((i) => {
         rr(x, 70 + i * 495, 780, 465, 200, 22, "rgba(255,255,255,0.06)");
-        rr(x, 100 + i * 495, 815, 60, 60, 14, i === 1 ? "#7c5cff" : "rgba(122,162,255,0.6)");
+        rr(x, 100 + i * 495, 815, 60, 60, 14, i === 1 ? "#6366f1" : "rgba(122,162,255,0.6)");
         lines(x, 100 + i * 495, 900, [300, 200], 14, 30);
       });
     });
@@ -464,9 +464,9 @@ export const services = {
       rr(x, 0, 0, cw, ch, 40, "rgba(14,18,48,0.92)");
       dots(x, 50, 50, 3, 9, 30, "rgba(255,255,255,0.3)");
       const rows = [
-        [["export", "#c084fc"], [" default ", "#e8e6ff"], ["function", "#7aa2ff"]],
-        [["  return", "#c084fc"], [" <Hero />", "#5ec8f2"]],
-        [["  const", "#c084fc"], [" fast", "#e8e6ff"], [" = ", "#9b9db9"], ["true", "#f472b6"]],
+        [["export", "#818cf8"], [" default ", "#e8e6ff"], ["function", "#7aa2ff"]],
+        [["  return", "#818cf8"], [" <Hero />", "#5ec8f2"]],
+        [["  const", "#818cf8"], [" fast", "#e8e6ff"], [" = ", "#9b9db9"], ["true", "#f472b6"]],
         [["}", "#e8e6ff"]],
       ];
       x.font = `600 38px Consolas, "Courier New", monospace`;
@@ -589,7 +589,7 @@ export const services = {
       rr(x, 50, 230, 320, 22, 11, "rgba(255,255,255,0.25)");
       const g = x.createLinearGradient(50, 290, 550, 680);
       g.addColorStop(0, "#2dd4bf");
-      g.addColorStop(1, "#7c5cff");
+      g.addColorStop(1, "#6366f1");
       rr(x, 50, 290, 500, 380, 36, g);
       blob(x, 420, 400, 150, "#ffffff", 0.45);
       rr(x, 90, 590, 200, 26, 13, "rgba(255,255,255,0.85)");
@@ -598,7 +598,7 @@ export const services = {
         rr(x, 80 + i * 260, 740, 60, 60, 16, i ? "#f472b6" : "#7aa2ff");
         rr(x, 80 + i * 260, 840, 150, 18, 9, "rgba(255,255,255,0.3)");
       });
-      rr(x, 50, 1080, 500, 100, 50, "#7c5cff");
+      rr(x, 50, 1080, 500, 100, 50, "#6366f1");
       txt(x, "Get started", 300, 1145, 40, "#fff", 700, "center");
     });
     const appB = canvasTex(600, 1250, (x, cw, ch) => {
@@ -618,7 +618,7 @@ export const services = {
       x.arc(300, 400, 130, -Math.PI / 2, Math.PI * 0.9);
       x.stroke();
       txt(x, "72%", 300, 420, 64, "#fff", 700, "center");
-      ["#8b3dff", "#ec4899", "#38bdf8", "#2dd4bf"].forEach((c, i) => {
+      ["#4f46e5", "#ec4899", "#38bdf8", "#2dd4bf"].forEach((c, i) => {
         rr(x, 50, 620 + i * 140, 500, 110, 26, "rgba(255,255,255,0.06)");
         rr(x, 75, 645 + i * 140, 60, 60, 16, c);
         rr(x, 160, 655 + i * 140, 220, 18, 9, "rgba(255,255,255,0.4)");
@@ -652,7 +652,7 @@ export const services = {
       place(m, p, r);
       scene.add(m);
     };
-    tile("#7c5cff", "circle", [-2.55, 2.4, -0.3], [0.1, 0.5, 0.15]);
+    tile("#6366f1", "circle", [-2.55, 2.4, -0.3], [0.1, 0.5, 0.15]);
     tile("#f472b6", "tri", [2.55, 2.85, -0.8], [0.1, -0.5, -0.12]);
     tile("#5ec8f2", "square", [2.45, 0.55, 1.2], [-0.2, -0.4, 0.1]);
     const sp = sphere(0.22, mat.gloss(C.lavender));
@@ -673,13 +673,13 @@ export const services = {
 
     const base = cyl(2.7, 2.8, 0.22, mat.dark({ color: new THREE.Color("#161a44") }));
     base.position.y = 0.11;
-    const rim = torus(2.72, 0.035, new THREE.MeshStandardMaterial({ color: "#a594ff", emissive: "#7c5cff", emissiveIntensity: 2 }));
+    const rim = torus(2.72, 0.035, new THREE.MeshStandardMaterial({ color: "#a594ff", emissive: "#6366f1", emissiveIntensity: 2 }));
     rim.rotation.x = Math.PI / 2;
     rim.position.y = 0.22;
     scene.add(base, rim);
 
     const hs = [0.6, 1.05, 1.55, 2.15, 2.9];
-    const cols = ["#4338ca", "#5b46e0", "#7c5cff", "#9a86ff", "#7aa2ff"];
+    const cols = ["#4338ca", "#5b46e0", "#6366f1", "#9a86ff", "#7aa2ff"];
     hs.forEach((h, i) => {
       const b = rbox(0.6, h, 0.6, 0.1, mat.gloss(cols[i], { roughness: 0.2 }));
       place(b, [-1.7 + i * 0.85, 0.22 + h / 2, 0.2 - i * 0.12]);
@@ -741,20 +741,20 @@ export const services = {
       x.fillStyle = "#151a3e";
       x.fillRect(0, 0, 180, ch);
       x.fillRect(cw - 260, 0, 260, ch);
-      for (let i = 0; i < 7; i++) rr(x, 50, 60 + i * 110, 80, 80, 18, i === 1 ? "#7c5cff" : "rgba(255,255,255,0.08)");
+      for (let i = 0; i < 7; i++) rr(x, 50, 60 + i * 110, 80, 80, 18, i === 1 ? "#6366f1" : "rgba(255,255,255,0.08)");
       rr(x, 300, 90, 1000, 720, 24, "#151b45");
       rr(x, 340, 130, 120, 26, 13, "rgba(255,255,255,0.5)");
-      rr(x, 1120, 120, 140, 50, 25, "#7c5cff");
+      rr(x, 1120, 120, 140, 50, 25, "#6366f1");
       rr(x, 340, 240, 700, 70, 14, "rgba(255,255,255,0.9)");
       rr(x, 340, 330, 480, 70, 14, "rgba(255,255,255,0.9)");
-      ["#c084fc", "#7aa2ff", "#f472b6"].forEach((c, i) => rr(x, 340 + i * 310, 480, 280, 220, 20, hexA(c, 0.55)));
+      ["#818cf8", "#7aa2ff", "#f472b6"].forEach((c, i) => rr(x, 340 + i * 310, 480, 280, 220, 20, hexA(c, 0.55)));
       x.setLineDash([16, 12]);
       x.strokeStyle = "#a594ff";
       x.lineWidth = 5;
       rr(x, 296, 86, 1008, 728, 26);
       x.stroke();
       x.setLineDash([]);
-      ["#7c5cff", "#c084fc", "#7aa2ff", "#f472b6", "#f3f2fb"].forEach((c, i) => rr(x, cw - 220, 80 + i * 90, 180, 60, 14, c));
+      ["#6366f1", "#818cf8", "#7aa2ff", "#f472b6", "#f3f2fb"].forEach((c, i) => rr(x, cw - 220, 80 + i * 90, 180, 60, 14, c));
     });
     const mon = panel({ w: 3.0, h: 1.75, d: 0.1, r: 0.08, body: mat.dark(), face: designTex, inset: 0.06 });
     place(mon, [-0.35, Y + 1.35, -0.95], [0, 0.12, 0]);
@@ -771,7 +771,7 @@ export const services = {
       x.fillStyle = "#121738";
       x.fillRect(0, 0, 240, ch);
       lines(x, 30, 60, [150, 120, 170, 100, 140], 14, 44, "rgba(255,255,255,0.18)");
-      const cols = ["#c084fc", "#7aa2ff", "#5ec8f2", "#f472b6", "#e8e6ff"];
+      const cols = ["#818cf8", "#7aa2ff", "#5ec8f2", "#f472b6", "#e8e6ff"];
       for (let i = 0; i < 13; i++) {
         const ind = [0, 1, 2, 2, 1, 2, 3, 3, 2, 1, 1, 2, 0][i] * 50;
         rr(x, 290 + ind, 60 + i * 52, 80 + ((i * 37) % 120), 18, 9, cols[i % 5]);
@@ -813,7 +813,7 @@ export const services = {
     const tabTex = canvasTex(900, 640, (x, cw, ch) => {
       x.fillStyle = "#f6f4ff";
       x.fillRect(0, 0, cw, ch);
-      x.strokeStyle = "#7c5cff";
+      x.strokeStyle = "#6366f1";
       x.lineWidth = 14;
       x.lineCap = "round";
       x.beginPath();
@@ -902,7 +902,7 @@ export const services = {
     const n = 26;
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1);
-      const d = sphere(0.03 + t * 0.035, new THREE.MeshStandardMaterial({ color: "#a594ff", emissive: "#7c5cff", emissiveIntensity: 1.2, transparent: true, opacity: 0.25 + t * 0.75 }));
+      const d = sphere(0.03 + t * 0.035, new THREE.MeshStandardMaterial({ color: "#a594ff", emissive: "#6366f1", emissiveIntensity: 1.2, transparent: true, opacity: 0.25 + t * 0.75 }));
       d.castShadow = false;
       d.position.copy(curve.getPoint(t));
       scene.add(d);
@@ -1022,10 +1022,10 @@ export const work = {
     const cardTex = canvasTex(700, 400, (x, cw, ch) => {
       x.fillStyle = "#120d2e";
       x.fillRect(0, 0, cw, ch);
-      txt(x, "Fs", 60, 140, 110, "#c084fc", 800);
+      txt(x, "Fs", 60, 140, 110, "#818cf8", 800);
       rr(x, 60, 250, 280, 22, 11, "rgba(255,255,255,0.75)");
       rr(x, 60, 295, 200, 16, 8, "rgba(255,255,255,0.3)");
-      rr(x, cw - 160, 0, 160, ch, 0, "#c084fc");
+      rr(x, cw - 160, 0, 160, ch, 0, "#818cf8");
     });
     const card1 = panel({ w: 1.75, h: 1.0, d: 0.03, r: 0.06, body: mat.matte("#120d2e"), faceMat: new THREE.MeshPhysicalMaterial({ map: cardTex, roughness: 0.4, clearcoat: 0.6 }), inset: 0.0 });
     place(card1, [1.25, 0.03, 1.05], [-Math.PI / 2, 0, 0.35]);
@@ -1053,7 +1053,7 @@ export const work = {
     scene.add(shadowed(db));
 
     // swatch discs
-    ["#c084fc", "#120d2e", "#f3f2fb", "#7c5cff"].forEach((c, i) => {
+    ["#818cf8", "#120d2e", "#f3f2fb", "#6366f1"].forEach((c, i) => {
       const d = cyl(0.26, 0.26, 0.1, mat.gloss(c));
       place(d, [-1.55 + i * 0.58, 0.05, 1.3]);
       scene.add(d);
@@ -1137,7 +1137,7 @@ export const work = {
     const t2 = canvasTex(500, 600, (x, cw, ch) => {
       x.fillStyle = "#121638";
       x.fillRect(0, 0, cw, ch);
-      x.fillStyle = lg(x, 0, 0, 0, 380, [[0, "#c084fc"], [1, "#4b3fb0"]]);
+      x.fillStyle = lg(x, 0, 0, 0, 380, [[0, "#818cf8"], [1, "#4b3fb0"]]);
       x.fillRect(0, 0, cw, 380);
       rr(x, 40, 420, 300, 26, 13, "rgba(255,255,255,0.8)");
       rr(x, 40, 470, 200, 18, 9, "rgba(255,255,255,0.3)");

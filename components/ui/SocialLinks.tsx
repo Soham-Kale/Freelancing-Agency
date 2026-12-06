@@ -22,7 +22,7 @@ export function SocialLinks({ className }: { className?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${siteConfig.name} on ${label}`}
-              className="grid size-10 place-items-center rounded-full border border-line-strong text-muted transition-colors duration-300 hover:border-violet-soft/60 hover:bg-violet/15 hover:text-fg"
+              className="grid size-10 place-items-center rounded-full border border-tertiary bg-white text-secondary transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-white"
             >
               <Icon className="size-[15px]" />
             </a>

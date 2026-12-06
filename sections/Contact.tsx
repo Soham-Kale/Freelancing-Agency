@@ -10,12 +10,12 @@ import { siteConfig, whatsappHref } from "@/lib/site-config";
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-y relative overflow-hidden">
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[480px] w-[1000px] -translate-x-1/2 translate-y-1/3 rounded-full bg-violet/20 blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[480px] w-[1000px] -translate-x-1/2 translate-y-1/3 rounded-full bg-primary/[0.06] blur-[140px]" />
 
       <div className="container-x relative">
-        <div className="overflow-hidden rounded-[2rem] border border-line bg-night/70 backdrop-blur-xl">
+        <div className="card overflow-hidden rounded-3xl">
           <div className="grid lg:grid-cols-[0.9fr_1.2fr]">
-            <div className="relative min-w-0 border-b border-line p-6 sm:p-12 lg:border-b-0 lg:border-r">
+            <div className="relative min-w-0 border-b border-border bg-night p-6 sm:p-12 lg:border-b-0 lg:border-r">
               <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
               <div aria-hidden className="pointer-events-none absolute right-[-6%] top-[0%] hidden aspect-[4/3] w-[40%] xl:block">
                 <Image src="/images/contact/send.webp" alt="" fill sizes="240px" className="animate-float object-contain" />
@@ -37,9 +37,9 @@ export function Contact() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-3 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-5 py-3 text-[0.95rem] font-medium text-emerald-200 transition-colors hover:bg-emerald-400/20"
+                    className="mt-8 inline-flex min-h-[52px] items-center gap-3 rounded-full border border-tertiary bg-white px-7 py-3.5 text-[16px] font-semibold leading-6 text-secondary transition-colors hover:border-emerald-500/50 hover:text-emerald-700"
                   >
-                    <FaWhatsapp className="size-5" />
+                    <FaWhatsapp className="size-5 text-emerald-600" />
                     Chat on WhatsApp
                   </a>
                 </Reveal>
@@ -61,12 +61,12 @@ function ContactRow({ href, icon, label, value }: { href: string; icon: ReactNod
     <li>
       <a
         href={href}
-        className="group flex items-center gap-4 rounded-2xl border border-line bg-white/[0.02] p-4 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+        className="card group flex items-center gap-4 p-4 transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-card-hover"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet/15 text-violet-soft">{icon}</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lavender text-primary">{icon}</span>
         <span className="min-w-0">
-          <span className="block text-sm text-dim">{label}</span>
-          <span className="block truncate text-fg">{value}</span>
+          <span className="block text-[12px] font-semibold leading-4 text-secondary">{label}</span>
+          <span className="block truncate text-[16px] font-medium leading-6 text-on-surface">{value}</span>
         </span>
       </a>
     </li>

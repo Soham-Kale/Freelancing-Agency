@@ -18,28 +18,28 @@ export function Testimonials() {
         <SectionHeading id="testimonials-title" title={["What Our Clients Say."]} />
 
         <Reveal>
-          <ul className="mt-14 grid gap-6 md:grid-cols-3">
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <li
                 key={i}
-                className="relative flex flex-col rounded-2xl border border-line bg-night/50 p-7 sm:p-8"
+                className="card relative flex flex-col p-7 sm:p-8"
               >
                 {t.placeholder && (
-                  <span className="absolute right-5 top-5 rounded-full border border-dashed border-violet-soft/50 px-2.5 py-0.5 text-xs text-lavender">
+                  <span className="absolute right-5 top-5 rounded-full border border-dashed border-primary/40 bg-lavender px-2.5 py-0.5 text-[12px] font-semibold leading-4 text-primary">
                     Placeholder
                   </span>
                 )}
-                <Quote className="size-7 text-violet-soft" aria-hidden />
-                <blockquote className="mt-5 flex-1 text-[1.02rem] leading-relaxed text-fg/90">
-                  {t.placeholder ? <span className="text-muted">{t.quote}</span> : <>&ldquo;{t.quote}&rdquo;</>}
+                <Quote className="size-7 text-primary" aria-hidden />
+                <blockquote className="mt-5 flex-1 text-[16px] leading-[26px] text-text-muted">
+                  {t.placeholder ? <span className="text-dim">{t.quote}</span> : <>&ldquo;{t.quote}&rdquo;</>}
                 </blockquote>
-                <footer className="mt-7 flex items-center gap-3 border-t border-line pt-5">
-                  <span className="grid size-10 place-items-center rounded-full bg-violet/20 font-display text-sm font-semibold text-lavender">
+                <footer className="mt-7 flex items-center gap-3 border-t border-border pt-5">
+                  <span className="grid size-10 place-items-center rounded-full bg-lavender font-display text-sm font-semibold text-primary">
                     {t.placeholder ? "?" : t.name.charAt(0)}
                   </span>
                   <span>
-                    <span className="block text-sm font-medium text-fg">{t.name}</span>
-                    <span className="block text-sm text-dim">
+                    <span className="block text-[14px] font-semibold leading-5 text-on-surface">{t.name}</span>
+                    <span className="block text-[14px] leading-5 text-secondary">
                       {t.role}, {t.company}
                     </span>
                   </span>

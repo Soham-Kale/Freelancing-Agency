@@ -1,10 +1,11 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
+/** tone = the background the logo sits on. The site is light, so "light" is the default. */
 type MarkProps = { className?: string; tone?: "dark" | "light"; title?: string };
 
-/** FA ligature: the F's stem and arms share the A's slanted violet leg. */
-export function LogoMark({ className, tone = "dark", title }: MarkProps) {
+/** FA ligature: the F's stem and arms share the A's slanted indigo leg. */
+export function LogoMark({ className, tone = "light", title }: MarkProps) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -16,27 +17,27 @@ export function LogoMark({ className, tone = "dark", title }: MarkProps) {
     >
       <defs>
         <linearGradient id={`leg-${id}`} x1="24" y1="7" x2="40" y2="41" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#C9A2FF" />
-          <stop offset="1" stopColor="#8B3DFF" />
+          <stop stopColor="#818CF8" />
+          <stop offset="1" stopColor="#4F46E5" />
         </linearGradient>
       </defs>
-      <path d="M8 7h19v6H14v9h15.5v6H14v13H8z" fill={tone === "dark" ? "#FFFFFF" : "#0F0A21"} />
+      <path d="M8 7h19v6H14v9h15.5v6H14v13H8z" fill={tone === "dark" ? "#FFFFFF" : "#0F172A"} />
       <path d="M24 7h6l10 34h-6z" fill={`url(#leg-${id})`} />
     </svg>
   );
 }
 
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+export function Logo({ className, tone = "light" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-8" tone={tone} />
       <span
         className={cn(
-          "whitespace-nowrap font-display text-[1.06rem] font-semibold leading-none tracking-[-0.02em]",
-          tone === "dark" ? "text-fg" : "text-night",
+          "whitespace-nowrap font-display text-[1.06rem] font-bold leading-none",
+          tone === "dark" ? "text-white" : "text-on-surface",
         )}
       >
-        Freelancing <span className={cn("font-normal", tone === "dark" ? "text-muted" : "text-dim")}>Agency</span>
+        Freelancing <span className={cn("font-normal", tone === "dark" ? "text-slate-300" : "text-secondary")}>Agency</span>
       </span>
     </span>
   );

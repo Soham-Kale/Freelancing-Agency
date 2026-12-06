@@ -125,7 +125,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-7 py-3.5 text-[0.95rem] font-medium text-white shadow-[0_10px_30px_-10px_rgb(139_61_255/0.8)] transition-colors hover:bg-[#8a6dff] disabled:opacity-70"
+          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover disabled:opacity-70 sm:w-[290px]"
         >
           {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
           {pending ? "Sending…" : "Send message"}
@@ -143,8 +143,8 @@ export function ContactForm() {
               className={cn(
                 "flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm",
                 state.status === "error"
-                  ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
-                  : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+                  ? "border-error/30 bg-red-50 text-red-700"
+                  : "border-emerald-500/30 bg-emerald-50 text-emerald-700",
               )}
             >
               {state.status === "error" ? (
@@ -178,13 +178,13 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 text-sm font-medium text-fg/90">
+      <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 text-[14px] font-semibold leading-5 text-on-surface">
         {label}
-        {optional && <span className="text-xs font-normal text-dim">Optional</span>}
+        {optional && <span className="text-[12px] font-normal leading-4 text-secondary">Optional</span>}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 text-sm text-rose-300" id={`${htmlFor}-error`}>
+        <p className="mt-1.5 text-sm text-error" id={`${htmlFor}-error`}>
           {error}
         </p>
       )}

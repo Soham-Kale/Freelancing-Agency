@@ -34,15 +34,15 @@ export function Services() {
           intro="From creative ideas to digital execution, we bring all the skills your business needs under one roof."
         />
 
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           {/* Service list (accordion on mobile, selector on desktop) */}
-          <ul className="border-t border-line">
+          <ul className="border-t border-tertiary">
             {services.map((s) => {
               const isActive = s.id === activeId;
               const isOpen = mobileOpen === s.id;
               const Icon = s.icon;
               return (
-                <li key={s.id} className="border-b border-line">
+                <li key={s.id} className="border-b border-tertiary">
                   <button
                     type="button"
                     onMouseEnter={() => setActiveId(s.id)}
@@ -53,30 +53,22 @@ export function Services() {
                     }}
                     aria-expanded={isOpen}
                     aria-controls={`service-panel-${s.id}`}
-                    className="group relative flex w-full items-center gap-5 py-6 text-left lg:py-7"
+                    className="group relative my-1 flex w-full items-center gap-4 rounded-xl px-3 py-4 text-left transition-colors duration-300 hover:bg-night sm:gap-5 lg:py-5"
                   >
-                    <span
-                      className={cn(
-                        "w-7 text-sm tabular-nums transition-colors duration-300",
-                        isActive ? "text-fg" : "text-dim",
-                      )}
-                    >
-                      {s.number}
-                    </span>
                     <span
                       className="grid size-11 shrink-0 place-items-center rounded-xl border transition-all duration-500"
                       style={{
-                        color: isActive ? s.accent : "var(--color-muted)",
-                        borderColor: isActive ? `${s.accent}66` : "var(--color-line-strong)",
-                        background: isActive ? `${s.accent}14` : "transparent",
+                        color: isActive ? s.accent : "var(--color-secondary)",
+                        borderColor: isActive ? `${s.accent}55` : "var(--color-tertiary)",
+                        background: isActive ? `${s.accent}12` : "#ffffff",
                       }}
                     >
                       <Icon className={cn("size-5 transition-transform duration-500", isActive && "scale-110 -rotate-6")} />
                     </span>
                     <span
                       className={cn(
-                        "flex-1 font-display text-xl font-medium tracking-[-0.02em] transition-colors duration-300 sm:text-2xl",
-                        isActive ? "text-fg" : "text-muted group-hover:text-fg",
+                        "flex-1 font-display text-[20px] font-semibold leading-6 transition-colors duration-300 sm:text-[24px] sm:leading-7",
+                        isActive ? "text-on-surface" : "text-secondary group-hover:text-on-surface",
                       )}
                     >
                       {s.title}
@@ -87,8 +79,7 @@ export function Services() {
                     {isActive && (
                       <motion.span
                         layoutId="service-indicator"
-                        className="absolute -bottom-px left-0 hidden h-px w-full lg:block"
-                        style={{ background: `linear-gradient(90deg, ${s.accent}, transparent)` }}
+                        className="absolute -bottom-[5px] inset-x-0 hidden h-[2px] bg-primary lg:block"
                         transition={{ type: "spring", stiffness: 300, damping: 34 }}
                       />
                     )}
@@ -142,11 +133,11 @@ function ServiceDetail({ service }: { service: Service }) {
   return (
     <div>
       <ServiceVisual service={service} />
-      <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-muted">{service.summary}</p>
+      <p className="mt-6 max-w-md text-[16px] leading-[26px] text-text-muted">{service.summary}</p>
       <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
         {service.items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-[0.95rem] text-fg/90">
-            <Check className="mt-0.5 size-4 shrink-0" style={{ color: service.accent }} />
+          <li key={item} className="flex items-start gap-2.5 text-[14px] leading-[22px] text-text-muted">
+            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
             {item}
           </li>
         ))}
@@ -154,7 +145,7 @@ function ServiceDetail({ service }: { service: Service }) {
       <Link
         href="#contact"
         onClick={() => selectService(service.id)}
-        className="mt-7 inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-white/30 hover:bg-white/[0.04]"
+        className="mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover"
       >
         Enquire about {service.title}
       </Link>

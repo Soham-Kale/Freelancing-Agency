@@ -7,24 +7,24 @@ import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 export { THREE };
 
 /* ---------- palette ---------- */
-/* Colours from the brand banner: near-black purple, vivid violet, neon service accents */
+/* Design system: bright white canvas, electric indigo accent, calm 500/600-level service accents */
 export const C = {
-  ink: "#08050f",
-  bg: "#0b0616",
-  violet: "#8b3dff",
-  lav: "#a970ff",
-  lavender: "#d9c7ff",
-  magenta: "#c13cff",
-  sky: "#4f8dff",
-  pink: "#ec4899",
-  purple: "#a855f7",
-  cyan: "#38bdf8",
-  orange: "#ff9f1c",
-  green: "#22c55e",
-  teal: "#2dd4bf",
-  periwinkle: "#b9a4ff",
-  fg: "#f8f6ff",
-  panel: "#170e30",
+  ink: "#0f172a",
+  bg: "#ffffff",
+  violet: "#4f46e5",
+  lav: "#6366f1",
+  lavender: "#e0e7ff",
+  magenta: "#818cf8",
+  sky: "#0ea5e9",
+  pink: "#db2777",
+  purple: "#6366f1",
+  cyan: "#0ea5e9",
+  orange: "#f59e0b",
+  green: "#16a34a",
+  teal: "#0d9488",
+  periwinkle: "#a5b4fc",
+  fg: "#0f172a",
+  panel: "#f8fafc",
 };
 
 /* ---------- stage ---------- */
@@ -43,7 +43,7 @@ export function stage({ w, h, transparent = false, accent = C.violet, glow2 = C.
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
+  scene.environmentIntensity = 0.85;
   if (!transparent) scene.background = backdrop(w, h, accent, glow2);
 
   const camera = new THREE.PerspectiveCamera(fov, w / h, 0.1, 200);
@@ -60,19 +60,19 @@ export function stage({ w, h, transparent = false, accent = C.violet, glow2 = C.
   key.shadow.normalBias = 0.02;
   scene.add(key);
 
-  const hemi = new THREE.HemisphereLight(0xdccbff, 0x0d0618, 0.7);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.1);
   scene.add(hemi);
 
-  const rim = new THREE.PointLight(new THREE.Color(accent), 90, 0, 2);
+  const rim = new THREE.PointLight(new THREE.Color(accent), 35, 0, 2);
   rim.position.set(-6, 5, -4);
   scene.add(rim);
 
-  const fill = new THREE.PointLight(new THREE.Color(C.sky), 40, 0, 2);
+  const fill = new THREE.PointLight(new THREE.Color("#ffffff"), 45, 0, 2);
   fill.position.set(6, 2.5, 5);
   scene.add(fill);
 
-  // magenta wash from behind, like the banner's purple-lit room
-  const wash = new THREE.PointLight(new THREE.Color(C.magenta), 70, 0, 2);
+  // soft indigo wash from behind
+  const wash = new THREE.PointLight(new THREE.Color(C.magenta), 22, 0, 2);
   wash.position.set(5, 4.5, -5);
   scene.add(wash);
 
@@ -80,29 +80,18 @@ export function stage({ w, h, transparent = false, accent = C.violet, glow2 = C.
 }
 
 function backdrop(w, h, accent, glow2) {
+  // Bright white studio: white canvas, faint cool floor tone and a whisper of indigo
   return canvasTex(w, h, (x) => {
-    x.fillStyle = C.bg;
+    x.fillStyle = "#ffffff";
     x.fillRect(0, 0, w, h);
-    radial(x, w * 0.88, h * 0.02, w * 0.9, "#9333ea", 0.46); // purple wall glow
-    radial(x, w * 0.8, h * 0.12, w * 0.5, accent, 0.22);
-    radial(x, w * 0.06, h * 1.0, w * 0.6, glow2, 0.22);
-    radial(x, w * 0.5, h * 0.6, w * 0.5, "#1c0a3a", 0.55);
-    // flowing ribbons, as on the banner
-    ribbon(x, w, h, 0.8, 1, "#8b3dff", 0.22);
-    ribbon(x, w, h, 0.9, -0.8, "#c13cff", 0.15);
-    // soft bokeh
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < 14; i++) {
-      const r = (0.012 + rnd() * 0.035) * w;
-      radial(x, rnd() * w, rnd() * h * 0.7, r, i % 3 ? "#a970ff" : accent, 0.07 + rnd() * 0.08);
-    }
-    // vignette into the page colour
-    const v = x.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.8);
-    v.addColorStop(0, "rgba(8,5,15,0)");
-    v.addColorStop(1, "rgba(8,5,15,0.8)");
-    x.fillStyle = v;
+    const floor = x.createLinearGradient(0, h * 0.45, 0, h);
+    floor.addColorStop(0, "rgba(241,245,249,0)");
+    floor.addColorStop(1, "rgba(241,245,249,0.9)");
+    x.fillStyle = floor;
     x.fillRect(0, 0, w, h);
+    radial(x, w * 0.88, h * 0.04, w * 0.7, "#eef2ff", 0.9);
+    radial(x, w * 0.85, h * 0.1, w * 0.45, accent, 0.06);
+    radial(x, w * 0.08, h * 0.95, w * 0.5, glow2, 0.05);
   });
 }
 
@@ -119,7 +108,7 @@ function ribbon(x, w, h, y0, dir, color, a) {
   g.addColorStop(1, hexA(color, a));
   x.fillStyle = g;
   x.fill();
-  x.strokeStyle = hexA("#c9a2ff", a * 1.4);
+  x.strokeStyle = hexA("#a5b4fc", a * 1.4);
   x.lineWidth = Math.max(1.5, w / 900);
   x.stroke();
 }
@@ -139,7 +128,8 @@ export function hexA(hex, a) {
 
 /* ---------- ground: shadow catcher + soft floor glow ---------- */
 export function ground(scene, { y = 0, opacity = 0.42, glow = C.violet, glowSize = 9, glowOpacity = 0.35 } = {}) {
-  const sh = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity }));
+  // light theme: softer, cool-tinted shadows and a faint (non-additive) accent pool
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: opacity * 0.45, color: new THREE.Color("#1e1b4b") }));
   sh.rotation.x = -Math.PI / 2;
   sh.position.y = y;
   sh.receiveShadow = true;
@@ -148,7 +138,7 @@ export function ground(scene, { y = 0, opacity = 0.42, glow = C.violet, glowSize
     const t = canvasTex(512, 512, (x) => radial(x, 256, 256, 256, glow, 1));
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(glowSize, glowSize),
-      new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: glowOpacity, blending: THREE.AdditiveBlending, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: glowOpacity * 0.25, depthWrite: false }),
     );
     m.rotation.x = -Math.PI / 2;
     m.position.y = y - 0.001;
@@ -176,7 +166,7 @@ export const mat = {
       attenuationDistance: 2.5,
       ...o,
     }),
-  frosted: (color = "#cfc6ff", o = {}) =>
+  frosted: (color = "#c7d2fe", o = {}) =>
     new THREE.MeshPhysicalMaterial({ color: new THREE.Color(color), transmission: 0.9, thickness: 0.6, roughness: 0.35, ior: 1.4, clearcoat: 0.6, ...o }),
   dark: (o = {}) => new THREE.MeshPhysicalMaterial({ color: new THREE.Color("#171b40"), roughness: 0.42, metalness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.2, ...o }),
   screen: (map, intensity = 1.1) =>
