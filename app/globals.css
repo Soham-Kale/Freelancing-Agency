@@ -221,3 +221,12 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-float { animation: none; }
 }
+
+/* Hairline figures: the kernel's one-stroke palette, mapped onto the site's slate and indigo */
+.hairline-brand {
+  --hairline-plate: #ffffff;
+  --hairline-hi: #4f46e5;
+  --hairline-edge: #94a3b8;
+  --hairline-mid: #cbd5e1;
+  --hairline-lo: #e2e8f0;
+}
