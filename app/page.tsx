@@ -3,12 +3,13 @@ import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Hero } from "@/sections/Hero";
+import { About } from "@/sections/About";
 import { Services } from "@/sections/Services";
 import { WhyUs } from "@/sections/WhyUs";
-import { Work } from "@/sections/Work";
-import { About } from "@/sections/About";
 import { Process } from "@/sections/Process";
+import { Work } from "@/sections/Work";
 import { Testimonials } from "@/sections/Testimonials";
+import { BlogHighlights } from "@/sections/BlogHighlights";
 import { FAQ } from "@/sections/FAQ";
 import { Contact } from "@/sections/Contact";
 import { services } from "@/lib/data/services";
@@ -29,18 +30,20 @@ const jsonLd = graph(
   faqNode(homeFaqs, homeUrl),
 );
 
+/** Section order follows the copy deck (docs/content/COPY-DECK.md, section 5). */
 export default function HomePage() {
   return (
     <>
       <Navbar />
       <main id="main">
         <Hero />
+        <About />
         <Services />
         <WhyUs />
-        <Work />
-        <About />
         <Process />
+        <Work />
         <Testimonials />
+        <BlogHighlights />
         <FAQ />
         <Contact />
       </main>

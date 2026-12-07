@@ -8,21 +8,32 @@
 
 ## Services
 
-- [Video Editing Services](https://freelancingagency.in/services/video-editing): Reels, YouTube videos, promotional ads, brand films and motion graphics.
-- [Graphic Design Services](https://freelancingagency.in/services/graphic-design): Logo design, brand identity, social media creatives and marketing materials.
-- [Digital Marketing Services](https://freelancingagency.in/services/digital-marketing): Social media marketing, paid ads on Meta and Google, content and campaign strategy.
-- [Website Design & Development Services](https://freelancingagency.in/services/website-design): Business websites, landing pages, e-commerce stores and Next.js development.
-- [SEO Services](https://freelancingagency.in/services/seo-services): Technical SEO, on-page SEO, keyword research and website performance.
-- [Mobile App Development Services](https://freelancingagency.in/services/app-development): Android and iOS apps with React Native, UI/UX design and custom app solutions.
+- [Video Editing Services](https://freelancingagency.in/services/video-editing): Reels and shorts, YouTube editing, promotional and corporate videos, motion graphics and brand storytelling.
+- [Graphic Design Services](https://freelancingagency.in/services/graphic-design): Brand identity, logo design, social media creatives, marketing materials, brochures and banners.
+- [Website Design & Development Services](https://freelancingagency.in/services/website-design): Business websites, landing pages, e-commerce, custom web applications, UI/UX design and website optimisation.
+- [Digital Marketing Services](https://freelancingagency.in/services/digital-marketing): Marketing strategy, social media marketing, campaign planning, audience targeting, lead generation and brand awareness.
+- [SEO Services](https://freelancingagency.in/services/seo-services): Technical, on-page and off-page SEO, keyword research, content optimisation, local SEO and performance monitoring.
+- [Mobile App Development Services](https://freelancingagency.in/services/app-development): Android and iOS apps, cross-platform React Native development, UI/UX design, API integration and maintenance.
+
+## Company
+
+- [About](https://freelancingagency.in/about): Who we are, how the team works and our approach to client projects.
+- [Portfolio](https://freelancingagency.in/portfolio): Sample concepts and case studies (sample concepts are clearly labelled; no client results are claimed).
+- [Contact](https://freelancingagency.in/contact): Project enquiry form, email and WhatsApp.
+
+## Blog
+
+- [Blog](https://freelancingagency.in/blog): Guides on website costs, SEO, video editing, branding, digital marketing and app development for Indian businesses.
+- [How Much Does Website Development Cost in India?](https://freelancingagency.in/blog/website-development-cost-india): Estimated price ranges by website type, yearly running costs and how to compare quotes.
 
 ## How we work
 
-1. Discover: understand your business, goals, audience and vision.
-2. Strategize: build a clear creative and technical roadmap.
-3. Create: design, develop and execute your project.
-4. Launch: deliver, optimize and make everything ready to go live.
-5. Grow: continued support and improvements.
+1. Discover: we learn about your business, audience and goals.
+2. Plan: a clear scope, timeline and estimate, with the right specialists assigned.
+3. Create: design, video, development and marketing move forward together.
+4. Launch: tested, refined and delivered ready to go live.
+5. Grow: support, maintenance and improvements after launch.
 
 ## Contact
 
-- [Contact form](https://freelancingagency.in/#contact)
+- [Contact page](https://freelancingagency.in/contact)

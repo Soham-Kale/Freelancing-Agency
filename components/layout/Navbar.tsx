@@ -1,19 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { navLinks, siteConfig } from "@/lib/site-config";
+import { navCta, navHref, navLinks, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [sectionActive, setActive] = useState("#home");
+  // Separate pages (such as /blog) highlight their own link; section links are only tracked on the homepage
+  const pageLink = navLinks.find((l) => l.href.startsWith("/") && pathname.startsWith(l.href));
+  const active = pageLink ? pageLink.href : onHome ? sectionActive : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -24,7 +30,9 @@ export function Navbar() {
 
   // Highlight the section currently in view
   useEffect(() => {
+    if (!onHome) return;
     const sections = navLinks
+      .filter((l) => l.href.startsWith("#"))
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((el): el is HTMLElement => Boolean(el));
     const observer = new IntersectionObserver(
@@ -35,7 +43,7 @@ export function Navbar() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -63,8 +71,8 @@ export function Navbar() {
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
-                href={`/${link.href}`}
-                aria-current={active === link.href ? "true" : undefined}
+                href={navHref(link.href)}
+                aria-current={active === link.href ? (link.href.startsWith("/") ? "page" : "true") : undefined}
                 className={cn(
                   "relative block py-2 text-[14px] font-semibold leading-5 transition-colors duration-300",
                   active === link.href ? "text-primary" : "text-secondary hover:text-on-surface",
@@ -85,8 +93,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <ButtonLink href="/#contact" size="sm">
-              Let&rsquo;s Talk
+            <ButtonLink href={navCta.href} size="sm">
+              {navCta.label}
             </ButtonLink>
           </span>
           <button
@@ -122,7 +130,7 @@ export function Navbar() {
                   className="border-b border-border last:border-0"
                 >
                   <Link
-                    href={`/${link.href}`}
+                    href={navHref(link.href)}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center justify-between py-4 font-display text-[20px] font-semibold leading-6",
@@ -135,8 +143,8 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <ButtonLink href="/#contact" onClick={() => setOpen(false)} className="mt-6 w-full">
-              Let&rsquo;s Talk
+            <ButtonLink href={navCta.href} onClick={() => setOpen(false)} className="mt-6 w-full">
+              {navCta.label}
             </ButtonLink>
             <a
               href={`mailto:${siteConfig.email}`}

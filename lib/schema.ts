@@ -166,3 +166,71 @@ export function webPageNode({
 }
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+
+/* ---------- Blog ---------- */
+
+export const blogUrl = absoluteUrl("/blog");
+
+/** The blog itself, published by the agency. */
+export function blogNode(posts: { url: string; headline: string }[]) {
+  return {
+    "@type": "Blog",
+    "@id": `${blogUrl}#blog`,
+    url: blogUrl,
+    name: `${siteConfig.name} Blog`,
+    description:
+      "Guides on website development, SEO, video editing, graphic design, digital marketing and app development for startups and small businesses in India.",
+    inLanguage: siteConfig.language,
+    isPartOf: { "@id": ids.website },
+    publisher: { "@id": ids.organization },
+    blogPost: posts.map((p) => ({ "@type": "BlogPosting", "@id": `${p.url}#article`, url: p.url, headline: p.headline })),
+  };
+}
+
+export function blogPostingNode({
+  url,
+  headline,
+  description,
+  images,
+  datePublished,
+  dateModified,
+  author,
+  section,
+  keywords,
+  wordCount,
+  serviceSlug,
+}: {
+  url: string;
+  headline: string;
+  description: string;
+  images: string[];
+  datePublished: string;
+  dateModified: string;
+  author: { kind: "Person" | "Organization"; name: string; url?: string };
+  section: string;
+  keywords: string[];
+  wordCount: number;
+  serviceSlug: string;
+}) {
+  return {
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    isPartOf: { "@id": `${blogUrl}#blog` },
+    headline,
+    description,
+    image: images,
+    datePublished,
+    dateModified,
+    author:
+      author.kind === "Organization"
+        ? { "@type": "Organization", "@id": ids.organization, name: author.name, url: absoluteUrl("/") }
+        : { "@type": "Person", name: author.name, ...(author.url && { url: author.url }) },
+    publisher: { "@id": ids.organization },
+    articleSection: section,
+    keywords: keywords.join(", "),
+    wordCount,
+    inLanguage: siteConfig.language,
+    about: { "@id": `${absoluteUrl(`/services/${serviceSlug}`)}#service` },
+  };
+}

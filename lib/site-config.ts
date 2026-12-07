@@ -8,14 +8,14 @@ export const siteConfig = {
   url: "https://freelancingagency.in",
   domain: "freelancingagency.in",
   email: "freelancingagency2026@gmail.com",
-  tagline: "Creative Minds. Smart Strategy. Powerful Execution.",
+  tagline: "Many skills. One team. One point of contact.",
   /** Brand line and pillars from the brand banner */
   slogan: "Your Vision, Our Expertise",
   pillars: ["Idea", "Design", "Develop", "Grow"],
-  headline: "Your One-Stop Digital Growth Partner",
+  headline: "Your Ideas Deserve a Whole Team",
   /** Meta description (~150 characters): leads with the brand keyword, then the priority services. */
   description:
-    "Freelancing Agency is a freelance digital agency for video editing, website design, digital marketing, SEO and app development. Get a quote today.",
+    "Freelancing Agency is one team for video editing, graphic design, website design, digital marketing, SEO and app development. Tell us about your project.",
   /** Homepage <title> (~60 characters): "freelancing" + "agency" first, then the priority services. */
   seoTitle: "Freelancing Agency | Video Editing, Website Design & Marketing",
   /** Longer description used in structured data and llms.txt */
@@ -49,10 +49,6 @@ export const siteConfig = {
     x: "https://x.com/",
   },
 
-  /** Placeholder testimonials always show while developing (npm run dev).
-   *  On the live site they stay hidden until this is true and real reviews are in lib/data/testimonials.ts. */
-  showTestimonials: false,
-
   /** Budget options shown in the contact form */
   budgets: [
     "Under ₹25,000",
@@ -63,14 +59,35 @@ export const siteConfig = {
   ],
 } as const;
 
-/** Section links. Rendered as "/#section" so they also work from the service pages. */
+/** Main navigation. "#section" links point at homepage sections and are rendered as "/#section" so they work from
+ *  every page; links starting with "/" are separate pages. Use navHref() to build the href. */
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
-  { label: "Our Work", href: "#work" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ] as const;
+
+/** Main navigation call to action */
+export const navCta = { label: "Start a Project", href: "/contact" } as const;
+
+/** Footer "Company" column */
+export const companyLinks = [
+  { label: "About", href: "/about" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+/** Footer legal links */
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Service", href: "/terms" },
+] as const;
+
+export const navHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
 
 export const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
   siteConfig.whatsappMessage,

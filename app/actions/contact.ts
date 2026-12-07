@@ -9,12 +9,14 @@ export type ContactState = {
   mailto?: string;
 };
 
+const SUCCESS = "Thank you, your project details are with us. We'll reply by email with next steps soon.";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   // Honeypot: real visitors never fill this hidden field
   if (String(formData.get("website") ?? "").trim()) {
-    return { status: "success", message: "Thanks! Your message has been sent." };
+    return { status: "success", message: SUCCESS };
   }
 
   const name = String(formData.get("name") ?? "").trim();
@@ -22,15 +24,16 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const company = String(formData.get("company") ?? "").trim();
   const service = String(formData.get("service") ?? "").trim();
   const budget = String(formData.get("budget") ?? "").trim();
+  const timeline = String(formData.get("timeline") ?? "").trim();
   const details = String(formData.get("details") ?? "").trim();
 
   const errors: ContactState["errors"] = {};
-  if (name.length < 2) errors.name = "Enter your name.";
-  if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address, like name@company.com.";
-  if (!service) errors.service = "Choose the service you need.";
+  if (name.length < 2) errors.name = "Please enter your name.";
+  if (!EMAIL_RE.test(email)) errors.email = "Please enter a valid email address, like name@company.com.";
+  if (!service) errors.service = "Please choose the service you need.";
   if (details.length < 10) errors.details = "Tell us a little about the project (at least 10 characters).";
   if (Object.keys(errors).length) {
-    return { status: "error", message: "Some details need attention.", errors };
+    return { status: "error", message: "A few details need your attention.", errors };
   }
 
   const subject = `New enquiry: ${service} from ${name}`;
@@ -40,6 +43,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     `Company: ${company || "Not provided"}`,
     `Service: ${service}`,
     `Budget: ${budget || "Not provided"}`,
+    `Timeline: ${timeline || "Not provided"}`,
     "",
     "Project details:",
     details,
@@ -53,7 +57,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     const mailto = `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return {
       status: "fallback",
-      message: `Your email app should open with the message ready to send. If it doesn't, email us at ${siteConfig.email}.`,
+      message: `Your email app should open with your message ready to send. If it doesn't, email us at ${siteConfig.email}.`,
       mailto,
     };
   }
@@ -71,12 +75,12 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}`);
-    return { status: "success", message: "Message sent. Thanks for getting in touch, we'll reply by email soon." };
+    return { status: "success", message: SUCCESS };
   } catch (err) {
     console.error("Contact form delivery failed:", err);
     return {
       status: "error",
-      message: `The message couldn't be sent. Try again, or email us directly at ${siteConfig.email}.`,
+      message: `Your message couldn't be sent. Please try again, or email us directly at ${siteConfig.email}.`,
     };
   }
 }

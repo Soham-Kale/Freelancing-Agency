@@ -5,9 +5,11 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { homeCopy } from "@/lib/data/copy";
 import { siteConfig, whatsappHref } from "@/lib/site-config";
 
-export function Contact() {
+export function Contact({ defaultService }: { defaultService?: string } = {}) {
+  const { title, intro } = homeCopy.contact;
   return (
     <section id="contact" aria-labelledby="contact-title" className="section-y relative overflow-hidden">
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-[480px] w-[1000px] -translate-x-1/2 translate-y-1/3 rounded-full bg-primary/[0.06] blur-[140px]" />
@@ -23,8 +25,8 @@ export function Contact() {
               <div className="relative">
                 <SectionHeading
                   id="contact-title"
-                  title={["Have an Idea?", <span key="h" className="text-gradient">Let&rsquo;s Make It Happen.</span>]}
-                  intro="Whether you're launching a new business, building a brand, or looking to grow online, let's talk about your next project."
+                  title={[title[0], <span key="h" className="text-gradient">{title[1]}</span>]}
+                  intro={intro}
                 />
 
                 <Reveal delay={0.1}>
@@ -47,7 +49,7 @@ export function Contact() {
             </div>
 
             <div className="min-w-0 p-6 sm:p-12">
-              <ContactForm />
+              <ContactForm defaultService={defaultService} />
             </div>
           </div>
         </div>
@@ -56,7 +58,7 @@ export function Contact() {
   );
 }
 
-function ContactRow({ href, icon, label, value }: { href: string; icon: ReactNode; label: string; value: string }) {
+export function ContactRow({ href, icon, label, value }: { href: string; icon: ReactNode; label: string; value: string }) {
   return (
     <li>
       <a

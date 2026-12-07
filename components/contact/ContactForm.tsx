@@ -1,23 +1,26 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, LoaderCircle, Send, ChevronDown, AlertCircle } from "lucide-react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { services, type ServiceId } from "@/lib/data/services";
+import { formCopy as copy } from "@/lib/data/copy";
 import { SELECT_SERVICE_EVENT } from "@/lib/events";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 const initial: ContactState = { status: "idle", message: "" };
 
-export function ContactForm() {
+export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [state, action, pending] = useActionState(sendContact, initial);
-  const [service, setService] = useState("");
+  const [service, setService] = useState(defaultService);
   const [budget, setBudget] = useState("");
+  const [timeline, setTimeline] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Preselect a service when a "Enquire about…" button is used elsewhere on the page
+  // Preselect a service when a "Discuss a … Project" button is used elsewhere on the page
   useEffect(() => {
     const onSelect = (e: Event) => {
       const id = (e as CustomEvent<ServiceId>).detail;
@@ -32,10 +35,11 @@ export function ContactForm() {
     if (state.status === "fallback" && state.mailto) window.location.href = state.mailto;
     if (state.status === "success") {
       formRef.current?.reset();
-      setService("");
+      setService(defaultService);
       setBudget("");
+      setTimeline("");
     }
-  }, [state]);
+  }, [state, defaultService]);
 
   const err = state.errors ?? {};
 
@@ -49,18 +53,18 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="form-status">
-      <Field label="Name" htmlFor="name" error={err.name}>
-        <input id="name" name="name" autoComplete="name" required className="field" placeholder="Your full name" aria-invalid={!!err.name}
+      <Field label={copy.name.label} htmlFor="name" error={err.name}>
+        <input id="name" name="name" autoComplete="name" required className="field" placeholder={copy.name.placeholder} aria-invalid={!!err.name}
             aria-describedby={err.name ? "name-error" : undefined} />
       </Field>
-      <Field label="Email" htmlFor="email" error={err.email}>
-        <input id="email" name="email" type="email" autoComplete="email" required className="field" placeholder="you@company.com" aria-invalid={!!err.email}
-            aria-describedby={err.email ? "email-error" : undefined} />
+      <Field label={copy.email.label} htmlFor="email" error={err.email} hint={copy.email.hint}>
+        <input id="email" name="email" type="email" autoComplete="email" required className="field" placeholder={copy.email.placeholder} aria-invalid={!!err.email}
+            aria-describedby={err.email ? "email-error" : "email-hint"} />
       </Field>
-      <Field label="Company name" optional htmlFor="company">
-        <input id="company" name="company" autoComplete="organization" className="field" placeholder="Your business" />
+      <Field label={copy.company.label} optional htmlFor="company">
+        <input id="company" name="company" autoComplete="organization" className="field" placeholder={copy.company.placeholder} />
       </Field>
-      <Field label="Service required" htmlFor="service" error={err.service}>
+      <Field label={copy.service.label} htmlFor="service" error={err.service}>
         <SelectWrap>
           <select
             id="service"
@@ -73,18 +77,18 @@ export function ContactForm() {
             aria-describedby={err.service ? "service-error" : undefined}
           >
             <option value="" disabled>
-              Choose a service
+              {copy.service.placeholder}
             </option>
             {services.map((s) => (
               <option key={s.id} value={s.title}>
                 {s.title}
               </option>
             ))}
-            <option value="Multiple services / not sure">Multiple services / not sure</option>
+            <option value={copy.service.other}>{copy.service.other}</option>
           </select>
         </SelectWrap>
       </Field>
-      <Field label="Budget range" optional htmlFor="budget" className="sm:col-span-2">
+      <Field label={copy.budget.label} optional htmlFor="budget" hint={copy.budget.hint}>
         <SelectWrap>
           <select
             id="budget"
@@ -92,8 +96,9 @@ export function ContactForm() {
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             className={cn("field pr-10", !budget && "text-dim")}
+            aria-describedby="budget-hint"
           >
-            <option value="">Select a range</option>
+            <option value="">{copy.budget.placeholder}</option>
             {siteConfig.budgets.map((b) => (
               <option key={b} value={b}>
                 {b}
@@ -102,14 +107,32 @@ export function ContactForm() {
           </select>
         </SelectWrap>
       </Field>
-      <Field label="Project details" htmlFor="details" error={err.details} className="sm:col-span-2">
+      <Field label={copy.timeline.label} optional htmlFor="timeline">
+        <SelectWrap>
+          <select
+            id="timeline"
+            name="timeline"
+            value={timeline}
+            onChange={(e) => setTimeline(e.target.value)}
+            className={cn("field pr-10", !timeline && "text-dim")}
+          >
+            <option value="">{copy.timeline.placeholder}</option>
+            {copy.timeline.options.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </SelectWrap>
+      </Field>
+      <Field label={copy.details.label} htmlFor="details" error={err.details} className="sm:col-span-2">
         <textarea
           id="details"
           name="details"
           required
           rows={5}
           className="field resize-y"
-          placeholder="What are you looking to build or improve? Include any deadlines."
+          placeholder={copy.details.placeholder}
           aria-invalid={!!err.details}
             aria-describedby={err.details ? "details-error" : undefined}
         />
@@ -128,8 +151,14 @@ export function ContactForm() {
           className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover disabled:opacity-70 sm:w-[290px]"
         >
           {pending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
-          {pending ? "Sending…" : "Send message"}
+          {pending ? copy.sending : copy.submit}
         </button>
+        <p className="text-[13px] leading-5 text-secondary">
+          {copy.privacyNote}{" "}
+          <Link href="/privacy-policy" className="font-semibold underline-offset-4 hover:text-primary hover:underline">
+            Privacy Policy
+          </Link>
+        </p>
       </div>
 
       <div id="form-status" aria-live="polite" className="sm:col-span-2">
@@ -166,6 +195,7 @@ function Field({
   htmlFor,
   optional,
   error,
+  hint,
   className,
   children,
 }: {
@@ -173,6 +203,7 @@ function Field({
   htmlFor: string;
   optional?: boolean;
   error?: string;
+  hint?: string;
   className?: string;
   children: ReactNode;
 }) {
@@ -180,14 +211,18 @@ function Field({
     <div className={className}>
       <label htmlFor={htmlFor} className="mb-2 flex items-baseline gap-2 text-[14px] font-semibold leading-5 text-on-surface">
         {label}
-        {optional && <span className="text-[12px] font-normal leading-4 text-secondary">Optional</span>}
+        {optional && <span className="text-[12px] font-normal leading-4 text-secondary">{copy.optional}</span>}
       </label>
       {children}
-      {error && (
+      {error ? (
         <p className="mt-1.5 text-sm text-error" id={`${htmlFor}-error`}>
           {error}
         </p>
-      )}
+      ) : hint ? (
+        <p className="mt-1.5 text-[13px] leading-5 text-secondary" id={`${htmlFor}-hint`}>
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

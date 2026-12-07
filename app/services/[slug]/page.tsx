@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
-import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqList } from "@/components/ui/FaqList";
+import { PageHero } from "@/components/ui/PageHero";
+import { PointList } from "@/components/ui/PointList";
+import { CtaBand } from "@/components/ui/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ServiceVisual } from "@/components/visuals/ServiceVisual";
 import { Contact } from "@/sections/Contact";
@@ -15,6 +17,9 @@ import { services } from "@/lib/data/services";
 import { servicePages } from "@/lib/data/service-pages";
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from "@/lib/schema";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
+import { getPostsForService } from "@/lib/blog/posts";
+import { toSummary } from "@/lib/blog/summary";
+import { PostCard } from "@/components/blog/PostCard";
 
 type Params = { slug: string };
 
@@ -60,6 +65,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const page = servicePages[service.id];
   const url = absoluteUrl(`/services/${service.slug}`);
   const others = services.filter((s) => s.id !== service.id);
+  const articles = getPostsForService(service.id).slice(0, 3).map(toSummary);
   const Icon = service.icon;
 
   const jsonLd = graph(
@@ -88,105 +94,105 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     <>
       <Navbar />
       <main id="main">
-        {/* Intro */}
-        <section aria-labelledby="service-title" className="relative overflow-hidden pb-12 pt-28 sm:pt-32 lg:pb-16 xl:pt-36">
-          <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="bg-grid absolute inset-0" />
-            <div className="absolute right-[-10%] top-[-10%] h-[520px] w-[640px] rounded-full bg-magenta/[0.12] blur-[140px]" />
-          </div>
+        {/* Hero */}
+        <PageHero
+          id="service-title"
+          crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/#services" }, { name: service.title }]}
+          keywordLine={page.h1}
+          headline={page.headline}
+          intro={page.intro.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+          primary={{ label: "Get a Project Estimate", href: "#contact" }}
+          secondary={{ label: "See Our Work", href: "/portfolio" }}
+          visual={<ServiceVisual service={service} priority />}
+        />
 
-          <div className="container-x relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <div>
-              <nav aria-label="Breadcrumb">
-                <ol className="flex flex-wrap items-center gap-1.5 text-[14px] font-semibold leading-5 text-secondary">
-                  <li>
-                    <Link href="/" className="transition-colors hover:text-primary">
-                      Home
-                    </Link>
-                  </li>
-                  <li aria-hidden>
-                    <ChevronRight className="size-4 text-dim" />
-                  </li>
-                  <li>
-                    <Link href="/#services" className="transition-colors hover:text-primary">
-                      Services
-                    </Link>
-                  </li>
-                  <li aria-hidden>
-                    <ChevronRight className="size-4 text-dim" />
-                  </li>
-                  <li aria-current="page" className="text-primary">
-                    {service.title}
-                  </li>
-                </ol>
-              </nav>
-
-              <h1
-                id="service-title"
-                className="mt-6 font-display text-[36px] font-bold leading-[40px] tracking-[-0.8px] text-on-surface sm:text-[44px] sm:leading-[50px] lg:text-[52px] lg:leading-[58px]"
-              >
-                <span className="text-gradient">{page.h1}</span>{" "}
-                <span className="mt-2 block text-[20px] font-semibold leading-7 tracking-normal text-secondary sm:text-[24px] sm:leading-8">
-                  by {siteConfig.name}
-                </span>
-              </h1>
-
-              <div className="mt-6 max-w-xl space-y-5 text-[18px] leading-[28px] text-text-muted">
-                {page.intro.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
-                ))}
-              </div>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <ButtonLink href="#contact" className="w-full sm:w-auto">
-                  Get a Quote
-                  <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-                </ButtonLink>
-                <ButtonLink href="/#work" variant="outline" className="w-full sm:w-auto">
-                  See our work
-                </ButtonLink>
-              </div>
+        {/* Problems we solve */}
+        <section aria-labelledby="problems-title" className="section-y relative">
+          <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <SectionHeading
+                id="problems-title"
+                title={["Sound", <span key="h" className="text-gradient">Familiar?</span>]}
+                intro="The problems businesses bring to us most often, and the ones we're here to solve."
+              />
             </div>
-
-            <ServiceVisual service={service} priority />
+            <PointList items={page.problems} icon={CircleAlert} />
           </div>
         </section>
 
-        {/* What's included and who it's for */}
-        <section aria-labelledby="included-title" className="section-y relative">
-          <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading id="included-title" title={[`What Our ${service.title}`, <span key="h" className="text-gradient">Service Includes</span>]} />
-              <ul className="mt-8 border-t border-tertiary">
-                {service.items.map((item) => (
-                  <li key={item} className="flex items-center gap-4 border-b border-tertiary py-4">
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ color: service.accent, background: `${service.accent}14` }}>
-                      <Icon className="size-5" />
-                    </span>
-                    <span className="text-[16px] font-medium leading-6 text-on-surface">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* What we offer */}
+        <section aria-labelledby="offer-title" className="section-y relative">
+          <div className="container-x">
+            <SectionHeading id="offer-title" title={["What We", <span key="h" className="text-gradient">Offer.</span>]} />
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {page.offerings.map((o) => (
+                <li key={o.title} className="card flex h-full flex-col gap-3 p-6 sm:p-7">
+                  <span aria-hidden className="grid size-11 place-items-center rounded-xl" style={{ color: service.accent, background: `${service.accent}14` }}>
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="font-display text-[19px] font-semibold leading-6 text-on-surface">{o.title}</h3>
+                  <p className="text-[15px] leading-[24px] text-text-muted">{o.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
+        {/* Key benefits */}
+        <section aria-labelledby="benefits-title" className="section-y relative">
+          <div className="pointer-events-none absolute inset-x-0 top-1/4 mx-auto h-[360px] max-w-4xl rounded-full bg-primary/[0.05] blur-[120px]" />
+          <div className="container-x relative">
+            <SectionHeading id="benefits-title" title={["What", <span key="h" className="text-gradient">You Get.</span>]} />
+            <PointList items={page.benefits} icon={Sparkles} className="mt-8" />
+          </div>
+        </section>
+
+        {/* Process */}
+        <section aria-labelledby="service-process-title" className="section-y relative">
+          <div className="container-x">
+            <SectionHeading
+              id="service-process-title"
+              title={["How We Work on", <span key="h" className="text-gradient">{service.title}.</span>]}
+              intro="Four clear stages, with your feedback built in at each one."
+            />
+            <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {page.process.map((step, i) => (
+                <li key={step.title} className="border-t-2 border-primary pt-6">
+                  <span className="text-[14px] font-semibold tabular-nums text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 font-display text-[20px] font-semibold leading-6 text-on-surface">{step.title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-[24px] text-text-muted">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Why choose us */}
+        <section aria-labelledby="service-why-title" className="section-y relative">
+          <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
+            <SectionHeading
+              id="service-why-title"
+              title={["Why Choose", <span key="h" className="text-gradient">Freelancing Agency.</span>]}
+              intro="One team behind your project, so every piece fits together."
+            />
             <div>
-              <SectionHeading id="ideal-title" title={["Who It’s", <span key="h" className="text-gradient">Built For</span>]} />
-              <ul className="mt-8 space-y-4">
-                {page.idealFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-[16px] leading-[26px] text-text-muted">
+              <ul className="space-y-4">
+                {page.whyUs.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[17px] leading-[28px] text-text-muted">
                     <Check aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 text-[16px] leading-[26px] text-text-muted">
-                Working with a freelancing agency means one team and one point of contact for your whole project, with
-                clear timelines and{" "}
-                <Link href="/#faq" className="font-semibold text-primary underline-offset-4 hover:underline">
-                  straightforward answers
-                </Link>{" "}
-                to your questions.
-              </p>
+              <Link
+                href="/about"
+                className="group mt-8 inline-flex items-center gap-1.5 text-[16px] font-semibold leading-6 text-secondary transition-colors hover:text-primary"
+              >
+                How our team works
+                <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
             </div>
           </div>
         </section>
@@ -201,13 +207,37 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
         </section>
 
+        {/* Guides from the blog that support this service */}
+        {articles.length ? (
+          <section aria-labelledby="service-articles-title" className="section-y relative">
+            <div className="container-x">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <SectionHeading
+                  id="service-articles-title"
+                  title={[`${service.title}`, <span key="h" className="text-gradient">Guides & Insights.</span>]}
+                />
+                <Link href="/blog" className="text-[15px] font-semibold text-primary underline-offset-4 hover:underline">
+                  Read the Blog
+                </Link>
+              </div>
+              <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {articles.map((p) => (
+                  <li key={p.slug}>
+                    <PostCard post={p} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+
         {/* Internal links to the other services */}
         <section aria-labelledby="more-services-title" className="section-y relative">
           <div className="container-x">
             <SectionHeading
               id="more-services-title"
-              title={["More Services From", <span key="h" className="text-gradient">Freelancing Agency.</span>]}
-              intro="Most projects combine more than one skill. Add any of these to your plan."
+              title={["Bring In the", <span key="h" className="text-gradient">Rest of the Team.</span>]}
+              intro="Most projects need more than one skill. Add any of these to your plan."
             />
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((s) => {
@@ -231,7 +261,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           </div>
         </section>
 
-        <Contact />
+        <CtaBand
+          id="service-cta-title"
+          title={page.cta.title}
+          text={page.cta.text}
+          primary={{ label: service.enquireLabel, href: "#contact" }}
+          secondary={{ label: "See Our Work", href: "/portfolio" }}
+        />
+
+        <Contact defaultService={service.title} />
       </main>
       <Footer />
       <BackToTop />

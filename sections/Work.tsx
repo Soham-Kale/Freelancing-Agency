@@ -1,16 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectThumb } from "@/components/work/ProjectThumb";
 import { ProjectModal } from "@/components/work/ProjectModal";
 import { projects, projectCategories, type Project } from "@/lib/data/projects";
+import { homeCopy } from "@/lib/data/copy";
 import { cn } from "@/lib/utils";
 
 type Filter = (typeof projectCategories)[number];
 
-export function Work() {
+const copy = homeCopy.work;
+
+/** Project grid with category filters. Used on the homepage and on /portfolio (with its own heading). */
+export function Work({
+  title = copy.title,
+  intro = copy.intro,
+  showPortfolioLink = true,
+}: {
+  title?: [string, string];
+  intro?: string;
+  showPortfolioLink?: boolean;
+} = {}) {
   const [filter, setFilter] = useState<Filter>("All");
   const [open, setOpen] = useState<Project | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -20,11 +34,7 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="section-y relative">
       <div className="container-x">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="work-title"
-            title={[<span key="h">Ideas Turned Into <span className="text-gradient">Impact.</span></span>]}
-            intro="A look at the kind of projects we build. Sample concepts are marked, and real case studies are added as client work goes live."
-          />
+          <SectionHeading id="work-title" title={[title[0], <span key="h" className="text-gradient">{title[1]}</span>]} intro={intro} />
 
           <div role="group" aria-label="Filter projects" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {projectCategories.map((c) => (
@@ -67,7 +77,7 @@ export function Work() {
                     <ProjectThumb project={p} />
                     {p.placeholder && (
                       <span className="pointer-events-none absolute left-4 top-4 z-[1] rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold leading-4 text-primary shadow-card backdrop-blur">
-                        Sample project
+                        {copy.sampleLabel}
                       </span>
                     )}
                   </div>
@@ -82,7 +92,7 @@ export function Work() {
                       onClick={() => setOpen(p)}
                       className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-tertiary bg-white px-5 py-2.5 text-[14px] font-semibold leading-5 text-secondary transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:border-primary group-hover:bg-primary group-hover:text-white"
                     >
-                      View Project
+                      {copy.viewLabel}
                       <span className="sr-only">: {p.name}</span>
                     </button>
                   </div>
@@ -91,6 +101,16 @@ export function Work() {
             ))}
           </AnimatePresence>
         </motion.ul>
+
+        {showPortfolioLink ? (
+          <Link
+            href="/portfolio"
+            className="group mt-10 inline-flex items-center gap-1.5 text-[16px] font-semibold leading-6 text-secondary transition-colors hover:text-primary"
+          >
+            {copy.allLink}
+            <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        ) : null}
       </div>
 
       <AnimatePresence>{open && <ProjectModal project={open} onClose={close} />}</AnimatePresence>

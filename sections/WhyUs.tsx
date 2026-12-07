@@ -1,52 +1,20 @@
 import Image from "next/image";
-import { Lightbulb, Gem, Clock, MessagesSquare, Wallet, Headset } from "lucide-react";
+import { UserRound, Users, Target, SlidersHorizontal, Gem, MessagesSquare } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { homeCopy } from "@/lib/data/copy";
 
-const reasons = [
-  {
-    icon: Lightbulb,
-    title: "Creative & strategic thinking",
-    text: "Ideas grounded in your goals and audience, not just in what looks good.",
-  },
-  {
-    icon: Gem,
-    title: "Quality-focused execution",
-    text: "Every deliverable is checked for detail before it reaches you.",
-  },
-  {
-    icon: Clock,
-    title: "On-time delivery",
-    text: "Timelines agreed upfront, with milestones you can follow.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "Transparent communication",
-    text: "Regular updates in plain language, so you always know where things stand.",
-  },
-  {
-    icon: Wallet,
-    title: "Affordable and flexible solutions",
-    text: "Start with one service or bring us in for everything. Scope fits your stage.",
-  },
-  {
-    icon: Headset,
-    title: "Dedicated client support",
-    text: "One point of contact who knows your project, before and after launch.",
-  },
-];
+/** One icon per reason, in the same order as homeCopy.whyUs.reasons */
+const icons = [UserRound, Users, Target, SlidersHorizontal, Gem, MessagesSquare];
 
 export function WhyUs() {
+  const { title, intro, reasons } = homeCopy.whyUs;
   return (
     <section aria-labelledby="why-title" className="section-y relative">
       <div className="pointer-events-none absolute inset-x-0 top-1/3 mx-auto h-[420px] max-w-4xl rounded-full bg-primary/[0.05] blur-[120px]" />
       <div className="container-x relative grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading
-            id="why-title"
-            title={["More Than a Service Provider.", <span key="h" className="text-gradient">Your Growth Partner.</span>]}
-            intro="Six disciplines, one team, and one point of contact. You get the joined-up thinking of an agency without chasing five different freelancers."
-          />
+          <SectionHeading id="why-title" title={[title[0], <span key="h" className="text-gradient">{title[1]}</span>]} intro={intro} />
           <Reveal delay={0.15} className="hidden lg:block">
             <div className="card relative mt-10 aspect-[6/5] w-full max-w-md overflow-hidden rounded-3xl bg-night">
               <Image
@@ -63,17 +31,20 @@ export function WhyUs() {
         <Reveal>
           {/* A quiet two-column list: the six reasons read as one argument, not six separate products */}
           <ul className="grid gap-x-10 sm:grid-cols-2">
-            {reasons.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex gap-4 border-t border-tertiary py-7 sm:py-8">
-                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-lavender text-primary">
-                  <Icon className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-[18px] font-semibold leading-6 text-on-surface sm:text-[20px]">{title}</h3>
-                  <p className="mt-2 text-[14px] leading-[22px] text-text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
+            {reasons.map(({ title: reason, text }, i) => {
+              const Icon = icons[i] ?? Gem;
+              return (
+                <li key={reason} className="flex gap-4 border-t border-tertiary py-7 sm:py-8">
+                  <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-lavender text-primary">
+                    <Icon className="size-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[18px] font-semibold leading-6 text-on-surface sm:text-[20px]">{reason}</h3>
+                    <p className="mt-2 text-[14px] leading-[22px] text-text-muted">{text}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>

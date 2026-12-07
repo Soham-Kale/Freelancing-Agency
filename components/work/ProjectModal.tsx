@@ -5,11 +5,14 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import { ProjectThumb } from "@/components/work/ProjectThumb";
-import type { Project } from "@/lib/data/projects";
+import { sampleOutcomeNote, type Project } from "@/lib/data/projects";
+import { services } from "@/lib/data/services";
 
+/** Project details laid out as a short case study: challenge, solution, services delivered and outcome. */
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const related = services.filter((s) => project.services.includes(s.id));
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
@@ -75,7 +78,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             <span className="chip">{project.category}</span>
             <span className="chip">{project.industry}</span>
             {project.placeholder && (
-              <span className="chip border-transparent bg-lavender text-primary">Sample project</span>
+              <span className="chip border-transparent bg-lavender text-primary">Sample concept</span>
             )}
           </div>
           <h3 id="project-modal-title" className="mt-5 font-display text-[29px] font-bold leading-9 text-on-surface">
@@ -83,7 +86,18 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           </h3>
           <p className="mt-3 max-w-xl text-[16px] leading-[26px] text-text-muted">{project.description}</p>
 
-          <h4 className="mt-8 text-[14px] font-semibold leading-5 text-on-surface">What the work covers</h4>
+          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div>
+              <dt className="text-[14px] font-semibold leading-5 text-on-surface">{project.placeholder ? "The brief" : "The challenge"}</dt>
+              <dd className="mt-2 text-[15px] leading-[24px] text-text-muted">{project.challenge}</dd>
+            </div>
+            <div>
+              <dt className="text-[14px] font-semibold leading-5 text-on-surface">{project.placeholder ? "Our approach" : "Our solution"}</dt>
+              <dd className="mt-2 text-[15px] leading-[24px] text-text-muted">{project.solution}</dd>
+            </div>
+          </dl>
+
+          <h4 className="mt-8 text-[14px] font-semibold leading-5 text-on-surface">Services delivered</h4>
           <ul className="mt-3 flex flex-wrap gap-2">
             {project.scope.map((s) => (
               <li key={s} className="rounded-lg border border-border bg-night px-3 py-1.5 text-sm text-text-muted">
@@ -91,21 +105,32 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
               </li>
             ))}
           </ul>
-
-          {project.placeholder && (
-            <p className="mt-8 rounded-xl border border-border bg-night p-4 text-[14px] leading-[22px] text-text-muted">
-              This is a sample concept showing the kind of project we take on. Full case studies will appear here as
-              client work goes live.
+          {related.length ? (
+            <p className="mt-3 text-[14px] leading-[22px] text-secondary">
+              Related services:{" "}
+              {related.map((s, i) => (
+                <span key={s.id}>
+                  {i > 0 ? ", " : null}
+                  <Link href={`/services/${s.slug}`} onClick={onClose} className="font-semibold text-primary underline-offset-4 hover:underline">
+                    {s.title}
+                  </Link>
+                </span>
+              ))}
             </p>
-          )}
+          ) : null}
+
+          <h4 className="mt-8 text-[14px] font-semibold leading-5 text-on-surface">The outcome</h4>
+          <p className="mt-2 rounded-xl border border-border bg-night p-4 text-[14px] leading-[22px] text-text-muted">
+            {project.outcome ?? sampleOutcomeNote}
+          </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="#contact"
+              href="/contact"
               onClick={onClose}
               className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover"
             >
-              Start a similar project
+              Start a Similar Project
             </Link>
             {project.url ? (
               <a
@@ -114,7 +139,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-tertiary bg-white px-7 py-3.5 text-[16px] font-semibold leading-6 text-secondary hover:border-primary/40 hover:text-primary"
               >
-                Visit live project <ExternalLink className="size-4" />
+                Visit Live Project <ExternalLink className="size-4" />
               </a>
             ) : null}
           </div>

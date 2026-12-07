@@ -2,8 +2,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { StudioCanvas } from "@/components/visuals/StudioCanvas";
+import { homeCopy } from "@/lib/data/copy";
 
+/** Homepage agency introduction. The full story lives on /about. */
 export function About() {
+  const { title, body, cta } = homeCopy.intro;
   return (
     <section id="about" aria-labelledby="about-title" className="section-y relative">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
@@ -12,21 +15,15 @@ export function About() {
         </Reveal>
 
         <div className="order-1 lg:order-2">
-          <SectionHeading id="about-title" title={["We\u2019re Here to Make", <span key="h">Your Brand <span className="text-gradient">Stand Out.</span></span>]} />
+          <SectionHeading id="about-title" title={[title[0], <span key="h" className="text-gradient">{title[1]}</span>]} />
           <Reveal delay={0.1}>
             <div className="mt-6 max-w-xl space-y-5 text-[16px] leading-[26px] text-text-muted">
-              <p>
-                Freelancing Agency is a creative and technology-driven team focused on helping businesses establish a
-                stronger digital presence. We believe great design, smart marketing, and reliable technology can
-                transform the way businesses connect with their customers.
-              </p>
-              <p>
-                From building websites and designing visual identities to creating marketing campaigns and mobile
-                applications, we bring your ideas to life with creativity and purpose.
-              </p>
+              {body.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
-            <ButtonLink href="#contact" variant="outline" className="mt-9">
-              Let&rsquo;s Work Together
+            <ButtonLink href={cta.href} variant="outline" className="mt-9">
+              {cta.label}
             </ButtonLink>
           </Reveal>
         </div>

@@ -4,9 +4,10 @@ import { Mail, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Logo } from "@/components/brand/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { navLinks, siteConfig, whatsappHref } from "@/lib/site-config";
+import { companyLinks, legalLinks, siteConfig, whatsappHref } from "@/lib/site-config";
 import { services } from "@/lib/data/services";
 
+/** Copy source: docs/content/COPY-DECK.md, section 4.3 */
 export function Footer() {
   return (
     <footer className="relative border-t border-border bg-night">
@@ -17,16 +18,16 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-5 text-[14px] leading-[22px] text-text-muted">
-              A freelancing agency for video editing, website design, digital marketing and technology, helping
-              businesses build their brand, grow online and turn ideas into reality.
+              A team of designers, editors, developers and marketers working as one digital agency. Video, design, websites,
+              marketing, SEO and apps, planned together and delivered through one point of contact.
             </p>
             <SocialLinks className="mt-6" />
           </div>
 
-          <FooterCol title="Navigate">
-            {navLinks.map((l) => (
+          <FooterCol title="Company">
+            {companyLinks.map((l) => (
               <li key={l.href}>
-                <Link href={`/${l.href}`} className="text-secondary transition-colors hover:text-primary">
+                <Link href={l.href} className="text-secondary transition-colors hover:text-primary">
                   {l.label}
                 </Link>
               </li>
@@ -43,7 +44,8 @@ export function Footer() {
             ))}
           </FooterCol>
 
-          <FooterCol title="Contact">
+          <FooterCol title="Get in Touch">
+            <li className="text-text-muted">Have a project in mind? Start with a short message.</li>
             <li>
               <a href={`mailto:${siteConfig.email}`} className="inline-flex items-center gap-2.5 text-secondary hover:text-primary max-sm:break-all">
                 <Mail className="size-4 shrink-0" /> {siteConfig.email}
@@ -67,8 +69,17 @@ export function Footer() {
           </FooterCol>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-tertiary pt-8 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-tertiary pt-8 text-sm text-secondary lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {legalLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition-colors hover:text-primary">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p>{siteConfig.tagline}</p>
         </div>
       </div>

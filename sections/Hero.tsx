@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Handshake, Headset, ShieldCheck, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, CheckCheck, Layers, MessagesSquare, UserRound, Users } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { services } from "@/lib/data/services";
+import { homeCopy } from "@/lib/data/copy";
 import { showService } from "@/lib/events";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -19,13 +20,10 @@ const fade = (delay: number) => ({
   transition: { duration: 0.9, delay, ease },
 });
 
-/** The four promises from the brand banner */
-const promises = [
-  { icon: Handshake, top: "Reliable", bottom: "& Professional", color: "#4F46E5" },
-  { icon: Zap, top: "On-Time", bottom: "Delivery", color: "#4F46E5" },
-  { icon: ShieldCheck, top: "Creative", bottom: "& Result-Driven", color: "#4F46E5" },
-  { icon: Headset, top: "Dedicated", bottom: "Support", color: "#4F46E5" },
-];
+const copy = homeCopy.hero;
+
+/** What working with one team means, in four short promises (copy in lib/data/copy.ts) */
+const promiseIcons = [Layers, UserRound, MessagesSquare, CheckCheck];
 
 export function Hero() {
   const [sloganFirst, sloganSecond] = siteConfig.slogan.split(", ");
@@ -61,30 +59,27 @@ export function Hero() {
             lines={[
               // Small brand line inside the H1 so the page's main heading carries the target keywords
               <span key="k" className="mb-3 block font-sans text-[15px] font-semibold leading-6 tracking-normal text-primary sm:text-[16px]">
-                Freelancing Agency for Video Editing, Website Design &amp; Marketing
+                {copy.keywordLine}
               </span>,
-              "Your One-Stop",
-              <span key="h">
-                <span className="text-gradient">Digital Growth</span> Partner
+              copy.headline[0],
+              <span key="h" className="text-gradient">
+                {copy.headline[1]}
               </span>,
             ]}
             className="mt-5 font-display text-[36px] font-bold leading-[40px] tracking-[-0.8px] text-on-surface sm:text-[44px] sm:leading-[50px] lg:text-[52px] lg:leading-[58px]"
           />
 
           <motion.p {...fade(0.35)} className="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-text-muted">
-            From video editing and creative visuals to high-performing websites and digital marketing, our team of
-            freelance experts helps you <strong className="font-semibold text-primary">build, grow</strong> and{" "}
-            <strong className="font-semibold text-primary">stand out</strong> in the digital world.
+            {copy.description}
           </motion.p>
-          
+
           <motion.div {...fade(0.45)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <ButtonLink href="#contact" className="w-full sm:w-auto">
-              <span className="sm:hidden">Let&rsquo;s Create Together</span>
-              <span className="max-sm:hidden">Let&rsquo;s Create Something Amazing Together</span>
+            <ButtonLink href={copy.primaryCta.href} className="w-full sm:w-auto">
+              {copy.primaryCta.label}
               <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
             </ButtonLink>
-            <ButtonLink href="#work" variant="outline" className="w-full sm:w-auto">
-              See our work
+            <ButtonLink href={copy.secondaryCta.href} variant="outline" className="w-full sm:w-auto">
+              {copy.secondaryCta.label}
             </ButtonLink>
           </motion.div>
 
@@ -119,18 +114,21 @@ export function Hero() {
             aria-label="What you can expect"
             className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-tertiary pt-7 sm:grid-cols-4 sm:gap-x-0"
           >
-            {promises.map(({ icon: Icon, top, bottom, color }, i) => (
-              <li
-                key={top}
-                className={cn("flex items-center gap-2.5 sm:px-3.5", i === 0 ? "sm:pl-0" : "sm:border-l sm:border-tertiary")}
-              >
-                <Icon aria-hidden className="size-7 shrink-0 sm:size-6 xl:size-7" style={{ color }} strokeWidth={1.6} />
-                <span className="text-[14px] leading-[18px] text-secondary sm:text-[13px] xl:text-[14px]">
-                  <span className="block font-semibold text-on-surface">{top}</span>
-                  {bottom}
-                </span>
-              </li>
-            ))}
+            {copy.promises.map(({ top, bottom }, i) => {
+              const Icon = promiseIcons[i] ?? Users;
+              return (
+                <li
+                  key={top}
+                  className={cn("flex items-center gap-2.5 sm:px-3.5", i === 0 ? "sm:pl-0" : "sm:border-l sm:border-tertiary")}
+                >
+                  <Icon aria-hidden className="size-7 shrink-0 text-primary sm:size-6 xl:size-7" strokeWidth={1.6} />
+                  <span className="text-[14px] leading-[18px] text-secondary sm:text-[13px] xl:text-[14px]">
+                    <span className="block font-semibold text-on-surface">{top}</span>
+                    {bottom}
+                  </span>
+                </li>
+              );
+            })}
           </motion.ul>
 
         </div>
@@ -145,7 +143,7 @@ export function Hero() {
       >
         <Image
           src="/images/hero/desk.webp"
-          alt="3D illustration of a creative workspace: a laptop editing a video, a camera, a drawing tablet, a plant and a rising growth chart"
+          alt="3D illustration of a creative workspace with a laptop editing video, a camera, a drawing tablet and a growth chart"
           fill
           priority
           sizes="(min-width: 1280px) 52vw, (min-width: 1024px) 672px, (min-width: 640px) 576px, 100vw"
@@ -157,12 +155,12 @@ export function Hero() {
           className="card absolute right-[6%] top-[12%] hidden items-center gap-3 px-4 py-3 shadow-card-hover sm:flex xl:top-[18%]"
         >
           <span className="font-display text-[16px] font-semibold leading-5 text-on-surface">
-            More Traffic
+            {copy.floatingCard[0]}
             <br />
-            More Sales
+            {copy.floatingCard[1]}
           </span>
           <span className="grid size-10 place-items-center rounded-full bg-primary text-white">
-            <TrendingUp aria-hidden className="size-5" />
+            <Users aria-hidden className="size-5" />
           </span>
         </motion.div>
 

@@ -5,6 +5,7 @@ import { motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProcessTerraces } from "@/components/visuals/ProcessTerraces";
 import { processSteps } from "@/lib/data/process";
+import { homeCopy } from "@/lib/data/copy";
 import { cn } from "@/lib/utils";
 
 export function Process() {
@@ -24,8 +25,8 @@ export function Process() {
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_26rem] lg:gap-16">
           <SectionHeading
             id="process-title"
-            title={["A Clear Process,", <span key="h">From First Call to <span className="text-gradient">Growth.</span></span>]}
-            intro="Five steps that keep every project focused, on schedule and easy to follow."
+            title={[homeCopy.process.title[0], <span key="h" className="text-gradient">{homeCopy.process.title[1]}</span>]}
+            intro={homeCopy.process.intro}
           />
           <ProcessTerraces />
         </div>
