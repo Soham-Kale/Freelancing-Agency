@@ -59,6 +59,10 @@ export function Hero() {
             animateOnMount
             delay={0.1}
             lines={[
+              // Small brand line inside the H1 so the page's main heading carries the target keywords
+              <span key="k" className="mb-3 block font-sans text-[15px] font-semibold leading-6 tracking-normal text-primary sm:text-[16px]">
+                Freelancing Agency for Video Editing, Website Design &amp; Marketing
+              </span>,
               "Your One-Stop",
               <span key="h">
                 <span className="text-gradient">Digital Growth</span> Partner
@@ -68,8 +72,8 @@ export function Hero() {
           />
 
           <motion.p {...fade(0.35)} className="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-text-muted">
-            From creative visuals to high-performing websites, we help you{" "}
-            <strong className="font-semibold text-primary">build, grow</strong> and{" "}
+            From video editing and creative visuals to high-performing websites and digital marketing, our team of
+            freelance experts helps you <strong className="font-semibold text-primary">build, grow</strong> and{" "}
             <strong className="font-semibold text-primary">stand out</strong> in the digital world.
           </motion.p>
           

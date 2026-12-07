@@ -8,6 +8,8 @@ import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { AstryxProvider } from "@/components/providers/AstryxProvider";
 import { siteConfig } from "@/lib/site-config";
+import { graph, organizationNode, websiteNode } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -17,30 +19,55 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  // Google ignores this tag, but Bing and some smaller engines still read it.
   keywords: [
-    "digital marketing agency",
-    "website development",
+    "freelancing agency",
+    "freelancing",
+    "freelance agency",
+    "agency",
+    "digital agency",
     "video editing",
+    "video editing services",
+    "website designing",
+    "website design and development",
+    "digital marketing",
+    "social media marketing",
     "graphic design",
     "SEO services",
     "app development",
-    "branding agency India",
+    "freelancing agency India",
   ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "business",
   alternates: { canonical: "/" },
+  formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
     type: "website",
-    url: siteConfig.url,
+    url: "/",
     siteName: siteConfig.name,
     title: siteConfig.seoTitle,
     description: siteConfig.description,
-    locale: "en_IN",
+    locale: siteConfig.locale,
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.seoTitle,
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  // Paste the code from Google Search Console / Bing Webmaster Tools into .env.local (see .env.example).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,19 +75,12 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  email: siteConfig.email,
-  description: siteConfig.description,
-  logo: `${siteConfig.url}/logo/fa-app-icon.svg`,
-};
+/** Site-wide entities: the agency and the website. Pages add their own nodes that reference these. */
+const jsonLd = graph(organizationNode(), websiteNode());
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body>
         <a
           href="#main"
@@ -71,7 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AstryxProvider>
           <MotionProvider>{children}</MotionProvider>
         </AstryxProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       </body>
     </html>
   );

@@ -4,7 +4,6 @@ import { Mail, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Logo } from "@/components/brand/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { ServiceLink } from "@/components/layout/ServiceLink";
 import { navLinks, siteConfig, whatsappHref } from "@/lib/site-config";
 import { services } from "@/lib/data/services";
 
@@ -14,12 +13,12 @@ export function Footer() {
       <div className="container-x py-12 lg:py-14">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1.3fr]">
           <div className="max-w-sm">
-            <Link href="#home" aria-label={`${siteConfig.name} home`}>
+            <Link href="/" aria-label={`${siteConfig.name} home`}>
               <Logo />
             </Link>
             <p className="mt-5 text-[14px] leading-[22px] text-text-muted">
-              A creative, digital marketing and technology agency helping businesses build their brand, grow online
-              and turn ideas into reality.
+              A freelancing agency for video editing, website design, digital marketing and technology, helping
+              businesses build their brand, grow online and turn ideas into reality.
             </p>
             <SocialLinks className="mt-6" />
           </div>
@@ -27,7 +26,7 @@ export function Footer() {
           <FooterCol title="Navigate">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-secondary transition-colors hover:text-primary">
+                <Link href={`/${l.href}`} className="text-secondary transition-colors hover:text-primary">
                   {l.label}
                 </Link>
               </li>
@@ -37,9 +36,9 @@ export function Footer() {
           <FooterCol title="Services">
             {services.map((s) => (
               <li key={s.id}>
-                <ServiceLink id={s.id} className="text-secondary transition-colors hover:text-primary">
+                <Link href={`/services/${s.slug}`} className="text-secondary transition-colors hover:text-primary">
                   {s.title}
-                </ServiceLink>
+                </Link>
               </li>
             ))}
           </FooterCol>

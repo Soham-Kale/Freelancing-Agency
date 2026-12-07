@@ -12,6 +12,8 @@ export type ServiceId = "video" | "design" | "marketing" | "web" | "seo" | "app"
 
 export type Service = {
   id: ServiceId;
+  /** URL of the service's own page: /services/<slug> */
+  slug: string;
   number: string;
   title: string;
   /** Short label for the hero tiles */
@@ -28,6 +30,7 @@ export type Service = {
 export const services: Service[] = [
   {
     id: "video",
+    slug: "video-editing",
     number: "01",
     title: "Video Editing",
     short: "Video Editing",
@@ -39,6 +42,7 @@ export const services: Service[] = [
   },
   {
     id: "design",
+    slug: "graphic-design",
     number: "02",
     title: "Graphic Designing",
     short: "Graphic Designing",
@@ -50,6 +54,7 @@ export const services: Service[] = [
   },
   {
     id: "marketing",
+    slug: "digital-marketing",
     number: "03",
     title: "Digital Marketing",
     short: "Marketing",
@@ -61,6 +66,7 @@ export const services: Service[] = [
   },
   {
     id: "web",
+    slug: "website-design",
     number: "04",
     title: "Website Design & Development",
     short: "Website Design",
@@ -72,6 +78,7 @@ export const services: Service[] = [
   },
   {
     id: "seo",
+    slug: "seo-services",
     number: "05",
     title: "SEO Optimization",
     short: "SEO Optimization",
@@ -83,6 +90,7 @@ export const services: Service[] = [
   },
   {
     id: "app",
+    slug: "app-development",
     number: "06",
     title: "App Development",
     short: "App Development",

@@ -43,6 +43,8 @@ export function TextReveal({
           <motion.span className={cn("block", lineClassName)} variants={line} custom={i}>
             {text}
           </motion.span>
+          {/* Collapsed space so search engines and screen readers read the lines as separate words */}
+          {i < lines.length - 1 ? " " : null}
         </span>
       ))}
     </Tag>

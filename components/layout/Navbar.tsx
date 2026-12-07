@@ -55,7 +55,7 @@ export function Navbar() {
             : "border border-transparent",
         )}
       >
-        <Link href="#home" aria-label={`${siteConfig.name} home`} onClick={() => setOpen(false)}>
+        <Link href="/" aria-label={`${siteConfig.name} home`} onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 
@@ -63,7 +63,7 @@ export function Navbar() {
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
-                href={link.href}
+                href={`/${link.href}`}
                 aria-current={active === link.href ? "true" : undefined}
                 className={cn(
                   "relative block py-2 text-[14px] font-semibold leading-5 transition-colors duration-300",
@@ -85,7 +85,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <ButtonLink href="#contact" size="sm">
+            <ButtonLink href="/#contact" size="sm">
               Let&rsquo;s Talk
             </ButtonLink>
           </span>
@@ -122,7 +122,7 @@ export function Navbar() {
                   className="border-b border-border last:border-0"
                 >
                   <Link
-                    href={link.href}
+                    href={`/${link.href}`}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center justify-between py-4 font-display text-[20px] font-semibold leading-6",
@@ -135,7 +135,7 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <ButtonLink href="#contact" onClick={() => setOpen(false)} className="mt-6 w-full">
+            <ButtonLink href="/#contact" onClick={() => setOpen(false)} className="mt-6 w-full">
               Let&rsquo;s Talk
             </ButtonLink>
             <a

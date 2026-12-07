@@ -1,0 +1,28 @@
+# Freelancing Agency
+
+> Freelancing Agency is a team of freelance creatives and developers working as one digital agency. We offer video editing, graphic design, website design and development, digital marketing, SEO and mobile app development for startups and growing businesses in India and worldwide.
+
+- Website: https://freelancingagency.in
+- Email: freelancingagency2026@gmail.com
+- Slogan: Your Vision, Our Expertise
+
+## Services
+
+- [Video Editing Services](https://freelancingagency.in/services/video-editing): Reels, YouTube videos, promotional ads, brand films and motion graphics.
+- [Graphic Design Services](https://freelancingagency.in/services/graphic-design): Logo design, brand identity, social media creatives and marketing materials.
+- [Digital Marketing Services](https://freelancingagency.in/services/digital-marketing): Social media marketing, paid ads on Meta and Google, content and campaign strategy.
+- [Website Design & Development Services](https://freelancingagency.in/services/website-design): Business websites, landing pages, e-commerce stores and Next.js development.
+- [SEO Services](https://freelancingagency.in/services/seo-services): Technical SEO, on-page SEO, keyword research and website performance.
+- [Mobile App Development Services](https://freelancingagency.in/services/app-development): Android and iOS apps with React Native, UI/UX design and custom app solutions.
+
+## How we work
+
+1. Discover: understand your business, goals, audience and vision.
+2. Strategize: build a clear creative and technical roadmap.
+3. Create: design, develop and execute your project.
+4. Launch: deliver, optimize and make everything ready to go live.
+5. Grow: continued support and improvements.
+
+## Contact
+
+- [Contact form](https://freelancingagency.in/#contact)

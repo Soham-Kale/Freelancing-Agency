@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceVisual } from "@/components/visuals/ServiceVisual";
 import { services, type Service } from "@/lib/data/services";
@@ -31,7 +31,7 @@ export function Services() {
         <SectionHeading
           id="services-title"
           title={["Everything Your Business", <span key="h">Needs to <span className="text-gradient">Grow Online.</span></span>]}
-          intro="From creative ideas to digital execution, we bring all the skills your business needs under one roof."
+          intro="Video editing, graphic design, website design, digital marketing, SEO and app development: every skill your business needs, from one freelancing agency."
         />
 
         <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
@@ -142,13 +142,22 @@ function ServiceDetail({ service }: { service: Service }) {
           </li>
         ))}
       </ul>
-      <Link
-        href="#contact"
-        onClick={() => selectService(service.id)}
-        className="mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover"
-      >
-        Enquire about {service.title}
-      </Link>
+      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <Link
+          href="#contact"
+          onClick={() => selectService(service.id)}
+          className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-[16px] font-semibold leading-6 text-white shadow-cta transition-colors hover:bg-primary-hover"
+        >
+          Enquire about {service.title}
+        </Link>
+        <Link
+          href={`/services/${service.slug}`}
+          className="group inline-flex items-center gap-1.5 text-[16px] font-semibold leading-6 text-secondary transition-colors hover:text-primary"
+        >
+          {service.short} services
+          <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </Link>
+      </div>
     </div>
   );
 }
